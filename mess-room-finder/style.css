@@ -1,0 +1,2404 @@
+/* ==========================================
+   STAYFINDER - COMPLETE NATURAL 3D DESIGN
+   Four selectable colour themes
+========================================== */
+
+:root {
+  --page-bg: #E5E8D8;
+  --surface: #F0EBDD;
+  --surface-2: #D4DDC9;
+  --nav-bg: #294C3A;
+  --hero-bg: #C8D9C2;
+  --primary: #476B50;
+  --secondary: #78936B;
+  --accent: #C6AD86;
+  --heading: #26372D;
+  --body-text: #596A58;
+  --card-border: #C5CEB9;
+  --shadow: 0 12px 28px rgba(40, 60, 43, 0.14);
+  --deep-shadow: 0 20px 35px rgba(40, 60, 43, 0.20);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--heading);
+  line-height: 1.6;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ========== FOUR THEMES ========== */
+
+body[data-theme="botanical"] {
+  --page-bg: #E5E8D8;
+  --surface: #F0EBDD;
+  --surface-2: #D4DDC9;
+  --nav-bg: #294C3A;
+  --hero-bg: #C8D9C2;
+  --primary: #476B50;
+  --secondary: #78936B;
+  --accent: #C6AD86;
+  --heading: #26372D;
+  --body-text: #596A58;
+  --card-border: #C5CEB9;
+  --shadow: 0 12px 28px rgba(40, 60, 43, 0.14);
+  --deep-shadow: 0 20px 35px rgba(40, 60, 43, 0.20);
+}
+
+body[data-theme="ocean"] {
+  --page-bg: #DCE8EC;
+  --surface: #EAF1F0;
+  --surface-2: #C8DDE0;
+  --nav-bg: #244B5A;
+  --hero-bg: #BBD8DD;
+  --primary: #397C91;
+  --secondary: #6CA7B4;
+  --accent: #C5A77A;
+  --heading: #203D49;
+  --body-text: #526F78;
+  --card-border: #B8D0D4;
+  --shadow: 0 12px 28px rgba(36, 75, 90, 0.14);
+  --deep-shadow: 0 20px 35px rgba(36, 75, 90, 0.20);
+}
+
+body[data-theme="earth"] {
+  --page-bg: #E9DED0;
+  --surface: #F2E8DC;
+  --surface-2: #DDC6AD;
+  --nav-bg: #604536;
+  --hero-bg: #E1C9AD;
+  --primary: #966B4D;
+  --secondary: #B58A68;
+  --accent: #C39A65;
+  --heading: #493528;
+  --body-text: #79604C;
+  --card-border: #D5BDA4;
+  --shadow: 0 12px 28px rgba(96, 69, 54, 0.14);
+  --deep-shadow: 0 20px 35px rgba(96, 69, 54, 0.20);
+}
+
+body[data-theme="lavender"] {
+  --page-bg: #E6E0EC;
+  --surface: #F0EAF2;
+  --surface-2: #D8CBE1;
+  --nav-bg: #51415F;
+  --hero-bg: #D9CBE5;
+  --primary: #80638F;
+  --secondary: #A58AB2;
+  --accent: #C5A68D;
+  --heading: #3F3448;
+  --body-text: #706278;
+  --card-border: #D0C1D8;
+  --shadow: 0 12px 28px rgba(81, 65, 95, 0.14);
+  --deep-shadow: 0 20px 35px rgba(81, 65, 95, 0.20);
+}
+
+/* ========== NAVBAR ========== */
+
+.navbar {
+  min-height: 76px;
+  padding: 14px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: var(--nav-bg);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.3s;
+}
+
+.logo {
+  color: var(--surface);
+  font-size: 27px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.navbar nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.navbar nav a {
+  color: var(--surface);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+  transition: 0.25s;
+}
+
+.navbar nav a:hover {
+  color: var(--accent);
+}
+
+.college-tag {
+  padding: 7px 12px;
+  color: var(--surface);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ========== HERO ========== */
+
+.hero {
+  min-height: 510px;
+  padding: 85px 8%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 25%, var(--surface) 0, transparent 35%),
+    linear-gradient(120deg, var(--hero-bg), var(--surface-2));
+}
+
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin: 18px 0;
+  color: var(--heading);
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero-content > p {
+  max-width: 570px;
+  color: var(--body-text);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Hero decorative shapes */
+
+.hero-decoration {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--secondary);
+}
+
+.circle-one {
+  width: 300px;
+  height: 300px;
+  top: 40px;
+  right: 20px;
+  opacity: 0.5;
+}
+
+.circle-two {
+  width: 210px;
+  height: 210px;
+  top: 85px;
+  right: 65px;
+  opacity: 0.7;
+}
+
+.hero-leaf {
+  position: absolute;
+  top: 100px;
+  right: 120px;
+  color: var(--primary);
+  font-size: 115px;
+  opacity: 0.3;
+}
+
+/* ========== SEARCH ========== */
+
+.search-box {
+  width: min(850px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.search-box input,
+.search-box select {
+  flex: 1;
+  min-width: 130px;
+  padding: 13px;
+  color: var(--heading);
+  background: var(--page-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: var(--body-text);
+}
+
+.search-box input:focus,
+.search-box select:focus {
+  border-color: var(--primary);
+}
+
+.search-box button {
+  padding: 13px 25px;
+  color: #FFFFFF;
+  background: var(--primary);
+  border: none;
+  border-radius: 9px;
+  font-weight: 750;
+  transition: 0.25s;
+}
+
+.search-box button:hover {
+  background: var(--nav-bg);
+  transform: translateY(-2px);
+}
+
+/* ========== HERO STATS ========== */
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 42px;
+  margin-top: 30px;
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats strong {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.hero-stats small {
+  color: var(--body-text);
+}
+
+/* ========== THEME SELECTOR ========== */
+
+.theme-panel {
+  width: min(92%, 900px);
+  margin: 35px auto;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.theme-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.theme-label {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.theme-panel-heading h2 {
+  color: var(--heading);
+  font-size: 23px;
+  margin-top: 3px;
+}
+
+.theme-panel-heading p {
+  color: var(--body-text);
+  font-size: 13px;
+}
+
+.theme-icon {
+  font-size: 30px;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  color: var(--heading);
+  background: var(--page-bg);
+  border: 2px solid transparent;
+  border-radius: 13px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: 0.25s;
+}
+
+.theme-option:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.theme-option.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--surface-2);
+}
+
+.theme-preview {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.25),
+    0 3px 6px rgba(0,0,0,0.15);
+}
+
+.botanical-preview {
+  background: linear-gradient(135deg, #294C3A, #78936B, #C6AD86);
+}
+
+.ocean-preview {
+  background: linear-gradient(135deg, #244B5A, #397C91, #C5A77A);
+}
+
+.earth-preview {
+  background: linear-gradient(135deg, #604536, #966B4D, #DDC6AD);
+}
+
+.lavender-preview {
+  background: linear-gradient(135deg, #51415F, #80638F, #D8CBE1);
+}
+
+/* ========== COMMON SECTIONS ========== */
+
+.categories,
+.listings {
+  padding: 75px 8%;
+  background: var(--page-bg);
+}
+
+.mess-section {
+  background: var(--surface-2);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  margin: 8px 0;
+  color: var(--heading);
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.section-heading p {
+  color: var(--body-text);
+  font-size: 14px;
+}
+
+/* ========== CATEGORY CARDS ========== */
+
+.category-grid,
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  perspective: 1100px;
+}
+
+.category-card {
+  display: block;
+  padding: 30px;
+  color: var(--heading);
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  text-decoration: none;
+  box-shadow:
+    0 5px 0 var(--surface-2),
+    var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.category-card:hover {
+  transform: translateY(-9px) rotateX(2deg);
+  box-shadow: var(--deep-shadow);
+}
+
+.category-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  color: var(--primary);
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  font-size: 35px;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.35);
+}
+
+.category-card h3 {
+  color: var(--primary);
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.category-card p {
+  color: var(--body-text);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.card-link {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ========== LISTING CARDS ========== */
+
+.listing-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow:
+    0 5px 0 var(--surface-2),
+    var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.listing-card:hover {
+  transform: translateY(-8px) rotateX(1deg);
+  box-shadow: var(--deep-shadow);
+}
+
+.listing-card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.listing-card:hover img {
+  transform: scale(1.045);
+}
+
+.listing-info {
+  padding: 22px;
+}
+
+.listing-type {
+  display: inline-block;
+  padding: 5px 11px;
+  color: var(--primary);
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.listing-info h3 {
+  margin: 13px 0 8px;
+  color: var(--heading);
+  font-size: 19px;
+}
+
+.listing-info p {
+  color: var(--body-text);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.listing-info .location {
+  font-weight: 750;
+}
+
+.price {
+  margin: 16px 0;
+  color: var(--primary);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.price small {
+  color: var(--body-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.details-btn {
+  width: 100%;
+  padding: 12px;
+  color: #FFFFFF;
+  background: var(--primary);
+  border: none;
+  border-radius: 9px;
+  font-weight: 750;
+  transition: 0.25s;
+}
+
+.details-btn:hover {
+  background: var(--nav-bg);
+  transform: translateY(-2px);
+}
+
+/* FILTER RESULTS */
+
+.listing-card[hidden],
+.no-results[hidden] {
+  display: none !important;
+}
+
+.no-results {
+  padding: 25px;
+  text-align: center;
+  color: var(--primary);
+  font-weight: 750;
+}
+
+/* ========== ABOUT ========== */
+
+.about-section {
+  padding: 75px 8%;
+  background: var(--surface);
+}
+
+.about-content {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content h2 {
+  color: var(--heading);
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.about-content > p {
+  color: var(--body-text);
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.college-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  padding: 20px 30px;
+  color: var(--heading);
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.college-info strong {
+  color: var(--primary);
+}
+
+.college-info span {
+  color: var(--body-text);
+  font-size: 13px;
+}
+
+/* ========== MODAL ========== */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 25, 20, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  width: min(100%, 500px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--deep-shadow);
+  animation: modalOpen 0.25s ease;
+}
+
+@keyframes modalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-content > img {
+  width: 100%;
+  height: 240px;
+  display: block;
+  object-fit: cover;
+}
+
+.modal-info {
+  padding: 25px;
+}
+
+.modal-info h2 {
+  margin: 12px 0;
+  color: var(--heading);
+}
+
+.modal-info h3 {
+  margin: 15px 0;
+  color: var(--primary);
+  font-size: 24px;
+}
+
+.modal-info p {
+  color: var(--body-text);
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  color: var(--heading);
+  background: var(--surface);
+  font-size: 25px;
+  box-shadow: var(--shadow);
+}
+
+.contact-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  color: #FFFFFF;
+  background: var(--primary);
+  border: none;
+  border-radius: 9px;
+  font-weight: 800;
+}
+
+.contact-btn:hover {
+  background: var(--nav-bg);
+}
+
+/* ========== FOOTER ========== */
+
+footer {
+  padding: 40px 15px;
+  text-align: center;
+  background: var(--nav-bg);
+  color: var(--surface);
+}
+
+footer .logo {
+  display: inline-block;
+}
+
+footer p {
+  margin-top: 8px;
+  color: var(--surface-2);
+  font-size: 13px;
+}
+
+.footer-college {
+  margin-top: 18px;
+  color: var(--surface);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.copyright {
+  margin-top: 20px;
+  opacity: 0.75;
+}
+
+/* ========== SCROLLBAR ========== */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 10px;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+@media (max-width: 900px) {
+  .college-tag {
+    display: none;
+  }
+
+  .hero-decoration {
+    right: -100px;
+    opacity: 0.5;
+  }
+
+  .category-grid,
+  .listing-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 14px 5%;
+  }
+
+  .navbar nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .navbar nav a {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  .hero-decoration {
+    opacity: 0.2;
+  }
+
+  .category-grid,
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categories,
+  .listings {
+    padding: 55px 5%;
+  }
+
+  .theme-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input,
+  .search-box select,
+  .search-box button {
+    width: 100%;
+  }
+
+  .hero-stats {
+    gap: 20px;
+  }
+
+  .category-grid,
+  .listing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-panel {
+    padding: 18px;
+  }
+
+  .theme-panel-heading h2 {
+    font-size: 20px;
+  }
+
+  .theme-option {
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .theme-preview {
+    width: 30px;
+    height: 30px;
+  }
+
+  .about-content h2 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* COMPACT FLOATING THEME SWITCHER */
+
+.theme-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  width: auto;
+  max-width: calc(100% - 30px);
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+}
+
+.theme-panel-heading {
+  display: none;
+}
+
+.theme-options {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px;
+  min-width: 57px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 10px;
+  border-radius: 10px;
+}
+
+.theme-preview {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+}
+
+.theme-option:hover {
+  transform: translateY(-3px);
+}
+
+.theme-option.active {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .theme-panel {
+    right: 10px;
+    bottom: 10px;
+    padding: 7px;
+  }
+
+  .theme-options {
+    gap: 3px;
+  }
+
+  .theme-option {
+    min-width: 53px;
+    font-size: 9px;
+  }
+
+  .theme-preview {
+    width: 23px;
+    height: 23px;
+  }
+}
+/* =================================
+   STAYFINDER - PREMIUM 3D CARDS
+================================= */
+
+.listing-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transform: perspective(1000px) translateY(0);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+  will-change: transform;
+}
+
+/* Hover Effect */
+
+@media (hover: hover) and (pointer: fine) {
+  .listing-card:hover {
+    transform: perspective(1000px) translateY(-10px) rotateX(2deg);
+    box-shadow: 0 22px 38px rgba(0, 0, 0, 0.20);
+    border-color: var(--primary);
+  }
+
+  .listing-card:hover img {
+    transform: scale(1.06);
+  }
+}
+
+/* Image Animation */
+
+.listing-card img {
+  transition: transform 0.45s ease;
+}
+
+/* Smooth Buttons */
+
+.listing-card button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.listing-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile Friendly */
+
+@media (max-width: 600px) {
+  .listing-card {
+    transform: none;
+    border-radius: 16px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-card,
+  .listing-card img,
+  .listing-card button {
+    transition: none;
+  }
+}
+/* ==========================================
+   STAYFINDER - PREMIUM NAVBAR & HERO UPGRADE
+========================================== */
+
+/* PREMIUM STICKY NAVBAR */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+  transition: all 0.35s ease;
+}
+
+.logo {
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.navbar nav a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+/* PREMIUM HERO HEADING */
+
+.hero h1 {
+  font-weight: 900;
+  letter-spacing: -2.5px;
+  line-height: 1.08;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.hero h1 span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.hero h1 span:hover {
+  transform: translateY(-3px);
+}
+
+/* HERO ENTRANCE ANIMATION */
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content > * {
+  animation: heroReveal 0.8s ease both;
+}
+
+.hero-content .eyebrow {
+  animation-delay: 0.1s;
+}
+
+.hero-content h1 {
+  animation-delay: 0.25s;
+}
+
+.hero-content > p {
+  animation-delay: 0.4s;
+}
+
+.hero-content .search-box {
+  animation-delay: 0.55s;
+}
+
+.hero-content .hero-stats {
+  animation-delay: 0.7s;
+}
+
+/* PREMIUM SEARCH BAR */
+
+.search-box {
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.10),
+    0 25px 55px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-box:focus-within {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 35px rgba(0, 0, 0, 0.14),
+    0 0 0 3px var(--surface-2);
+}
+
+.search-box input,
+.search-box select {
+  transition: all 0.25s ease;
+}
+
+.search-box input:focus,
+.search-box select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--surface-2);
+}
+
+.search-box button {
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* SMOOTH SCROLLING */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > * {
+    animation: none !important;
+  }
+}
+/* ==========================================
+   STAYFINDER - PREMIUM CATEGORY UPGRADE
+========================================== */
+
+/* CATEGORY CARD 3D EFFECT */
+
+.category-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: all 0.35s ease;
+  box-shadow:
+    0 8px 18px rgba(0,0,0,0.08),
+    0 15px 30px rgba(0,0,0,0.06);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .category-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow:
+      0 18px 35px rgba(0,0,0,0.15),
+      0 25px 45px rgba(0,0,0,0.08);
+  }
+}
+
+/* CATEGORY ICON ANIMATION */
+
+.category-icon {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.category-card:hover .category-icon {
+  transform: translateY(-5px) rotate(-5deg) scale(1.08);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* SECTION HEADING */
+
+.section-heading h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 12px;
+}
+
+.section-heading h2::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 3px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background: var(--primary);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.section-heading h2:hover::after {
+  width: 90px;
+}
+
+/* CATEGORY TEXT */
+
+.category-card h3 {
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover h3 {
+  transform: translateX(4px);
+}
+
+/* BUTTON PREMIUM EFFECT */
+
+.details-btn,
+.contact-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.details-btn:hover,
+.contact-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.16);
+}
+
+/* CATEGORY RESPONSIVE */
+
+@media (max-width: 600px) {
+  .category-card {
+    transform: none;
+  }
+
+  .category-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .category-icon,
+  .category-card h3,
+  .details-btn,
+  .contact-btn {
+    transition: none !important;
+  }
+}
+/* ==========================================
+   STAYFINDER - PREMIUM LISTING CARDS V2
+========================================== */
+
+/* CARD DESIGN */
+
+.listing-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.10);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* CARD HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+  .listing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 22px 45px rgba(0,0,0,0.18);
+  }
+}
+
+/* IMAGE */
+
+.listing-card img {
+  width: 100%;
+  height: 235px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .listing-card:hover img {
+    transform: scale(1.08);
+  }
+}
+
+/* LISTING CONTENT */
+
+.listing-info {
+  padding: 24px;
+}
+
+.listing-info h3 {
+  font-size: 20px;
+  font-weight: 850;
+  transition: color 0.3s ease;
+}
+
+.listing-card:hover .listing-info h3 {
+  color: var(--primary);
+}
+
+/* PREMIUM TYPE BADGE */
+
+.listing-type {
+  padding: 6px 13px;
+  border-radius: 30px;
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 900;
+}
+
+/* PRICE HIGHLIGHT */
+
+.price {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+.listing-card:hover .price {
+  transform: translateY(-2px);
+}
+
+/* DETAILS BUTTON */
+
+.details-btn {
+  padding: 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+}
+
+.details-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .listing-card {
+    border-radius: 17px;
+  }
+
+  .listing-card img {
+    height: 210px;
+  }
+
+  .listing-info {
+    padding: 19px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-card,
+  .listing-card img,
+  .listing-card .price,
+  .details-btn {
+    transition: none !important;
+  }
+}
+/* ==========================================
+   STAYFINDER - PREMIUM ABOUT & FOOTER
+========================================== */
+
+/* ABOUT SECTION */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 8%;
+  background:
+    radial-gradient(circle at 10% 20%, var(--surface-2), transparent 40%),
+    var(--surface);
+}
+
+.about-content {
+  max-width: 850px;
+  padding: 25px;
+}
+
+.about-content h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.about-content > p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* COLLEGE INFO CARD */
+
+.college-info {
+  padding: 25px 35px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.college-info:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.14);
+}
+
+.college-info strong {
+  font-size: 17px;
+  letter-spacing: 0.3px;
+}
+
+.college-info span {
+  line-height: 1.8;
+}
+
+/* PREMIUM FOOTER */
+
+footer {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 20px 30px;
+  background:
+    linear-gradient(135deg, var(--nav-bg), var(--primary));
+  color: #FFFFFF;
+  box-shadow: 0 -8px 25px rgba(0,0,0,0.08);
+}
+
+footer .logo {
+  font-size: 32px;
+  transition: transform 0.3s ease;
+}
+
+footer .logo:hover {
+  transform: scale(1.06);
+}
+
+footer p {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-college {
+  margin-top: 22px;
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  font-weight: 600;
+}
+
+.copyright {
+  margin-top: 25px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* SMOOTH TRANSITIONS */
+
+.about-section,
+.college-info,
+footer {
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 60px 5%;
+  }
+
+  .about-content {
+    padding: 10px;
+  }
+
+  .college-info {
+    padding: 20px;
+  }
+
+  footer {
+    padding: 40px 15px 25px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .college-info,
+  footer .logo {
+    transition: none !important;
+  }
+}
+/* ==========================================
+   STAYFINDER - PREMIUM ABOUT & FOOTER
+========================================== */
+
+/* ABOUT SECTION */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 8%;
+  background:
+    radial-gradient(circle at 10% 20%, var(--surface-2), transparent 40%),
+    var(--surface);
+}
+
+.about-content {
+  max-width: 850px;
+  padding: 25px;
+}
+
+.about-content h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.about-content > p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* COLLEGE INFO CARD */
+
+.college-info {
+  padding: 25px 35px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.college-info:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.14);
+}
+
+.college-info strong {
+  font-size: 17px;
+  letter-spacing: 0.3px;
+}
+
+.college-info span {
+  line-height: 1.8;
+}
+
+/* PREMIUM FOOTER */
+
+footer {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 20px 30px;
+  background:
+    linear-gradient(135deg, var(--nav-bg), var(--primary));
+  color: #FFFFFF;
+  box-shadow: 0 -8px 25px rgba(0,0,0,0.08);
+}
+
+footer .logo {
+  font-size: 32px;
+  transition: transform 0.3s ease;
+}
+
+footer .logo:hover {
+  transform: scale(1.06);
+}
+
+footer p {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-college {
+  margin-top: 22px;
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  font-weight: 600;
+}
+
+.copyright {
+  margin-top: 25px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* SMOOTH TRANSITIONS */
+
+.about-section,
+.college-info,
+footer {
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 60px 5%;
+  }
+
+  .about-content {
+    padding: 10px;
+  }
+
+  .college-info {
+    padding: 20px;
+  }
+
+  footer {
+    padding: 40px 15px 25px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .college-info,
+  footer .logo {
+    transition: none !important;
+  }
+}
+/* ==========================================
+   STAYFINDER - FINAL RESPONSIVE POLISH
+========================================== */
+
+/* GLOBAL RESPONSIVE SAFETY */
+
+img {
+  max-width: 100%;
+}
+
+input,
+select,
+button {
+  max-width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 65px 6%;
+  }
+
+  .hero-decoration {
+    opacity: 0.25;
+  }
+
+  .category-grid,
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .navbar {
+    padding: 12px 5%;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .navbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .navbar nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 55px 6%;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 46px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero-content > p {
+    font-size: 14px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .search-box input,
+  .search-box select,
+  .search-box button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .hero-stats {
+    gap: 18px;
+  }
+
+  .hero-stats strong {
+    font-size: 19px;
+  }
+
+  .category-grid,
+  .listing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .categories,
+  .listings {
+    padding: 50px 5%;
+  }
+
+  .listing-card img {
+    height: 215px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .theme-panel {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .modal {
+    padding: 12px;
+  }
+
+  .modal-content {
+    max-height: 85vh;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+  .navbar nav {
+    gap: 10px;
+  }
+
+  .navbar nav a {
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-stats {
+    gap: 12px;
+  }
+
+  .hero-stats strong {
+    font-size: 17px;
+  }
+
+  .theme-option {
+    min-width: 45px;
+  }
+}
+
+/* TOUCH FRIENDLY */
+
+@media (hover: none) {
+  .category-card:hover,
+  .listing-card:hover,
+  .theme-option:hover {
+    transform: none;
+  }
+}
+
+/* FINAL ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   STAYFINDER - MINI VERTICAL THEME SWITCHER
+========================================== */
+
+/* VERTICAL FLOATING PANEL */
+
+.theme-panel {
+  position: fixed;
+  top: 50%;
+  right: 12px;
+  bottom: auto;
+  transform: translateY(-50%);
+  z-index: 1100;
+
+  width: 118px;
+  max-width: 118px;
+  padding: 9px;
+
+  margin: 0;
+  border-radius: 16px;
+
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.14),
+    0 3px 8px rgba(0,0,0,0.08);
+}
+
+/* VERTICAL THEME OPTIONS */
+
+.theme-panel .theme-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+}
+
+/* INDIVIDUAL THEME BUTTON */
+
+.theme-panel .theme-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 6px 7px;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+
+  transition: all 0.25s ease;
+}
+
+/* SMALL COLOUR CIRCLES */
+
+.theme-panel .theme-preview {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  border-radius: 50%;
+}
+
+/* HOVER EFFECT */
+
+.theme-panel .theme-option:hover {
+  transform: translateX(-3px);
+  background: var(--surface-2);
+}
+
+/* ACTIVE THEME */
+
+.theme-panel .theme-option.active {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--card-border);
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .theme-panel {
+    top: 50%;
+    right: 7px;
+    bottom: auto;
+    width: 105px;
+    max-width: 105px;
+    padding: 7px;
+    border-radius: 13px;
+    transform: translateY(-50%);
+  }
+
+  .theme-panel .theme-options {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .theme-panel .theme-option {
+    min-width: 0;
+    padding: 5px;
+    font-size: 10px;
+    gap: 7px;
+  }
+
+  .theme-panel .theme-preview {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-panel .theme-option {
+    transition: none !important;
+  }
+}
+
+
+
+/* ==========================================
+   STAYFINDER - MINI VERTICAL THEME SWITCHER
+========================================== */
+
+/* VERTICAL FLOATING PANEL */
+
+.theme-panel {
+  position: fixed;
+  top: 50%;
+  right: 12px;
+  bottom: auto;
+  transform: translateY(-50%);
+  z-index: 1100;
+
+  width: 118px;
+  max-width: 118px;
+  padding: 9px;
+
+  margin: 0;
+  border-radius: 16px;
+
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.14),
+    0 3px 8px rgba(0,0,0,0.08);
+}
+
+/* VERTICAL THEME OPTIONS */
+
+.theme-panel .theme-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+}
+
+/* INDIVIDUAL THEME BUTTON */
+
+.theme-panel .theme-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 6px 7px;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+
+  transition: all 0.25s ease;
+}
+
+/* SMALL COLOUR CIRCLES */
+
+.theme-panel .theme-preview {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  border-radius: 50%;
+}
+
+/* HOVER EFFECT */
+
+.theme-panel .theme-option:hover {
+  transform: translateX(-3px);
+  background: var(--surface-2);
+}
+
+/* ACTIVE THEME */
+
+.theme-panel .theme-option.active {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--card-border);
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .theme-panel {
+    top: 50%;
+    right: 7px;
+    bottom: auto;
+    width: 105px;
+    max-width: 105px;
+    padding: 7px;
+    border-radius: 13px;
+    transform: translateY(-50%);
+  }
+
+  .theme-panel .theme-options {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .theme-panel .theme-option {
+    min-width: 0;
+    padding: 5px;
+    font-size: 10px;
+    gap: 7px;
+  }
+
+  .theme-panel .theme-preview {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-panel .theme-option {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   STAYFINDER - FINAL MINI COLOUR DOT SWITCHER
+========================================== */
+
+.theme-panel {
+  position: fixed !important;
+  top: 110px !important;
+  right: 12px !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  transform: none !important;
+
+  width: auto !important;
+  max-width: none !important;
+  padding: 6px !important;
+  margin: 0 !important;
+
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+
+  box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+  z-index: 1100;
+}
+
+/* Hide heading */
+
+.theme-panel-heading {
+  display: none !important;
+}
+
+/* Vertical dots */
+
+.theme-panel .theme-options {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+/* Small round buttons */
+
+.theme-panel .theme-option {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: 2px solid transparent !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+
+/* Hide all theme names */
+
+.theme-panel .theme-option > span:not(.theme-preview) {
+  display: none !important;
+}
+
+/* Colour dots */
+
+.theme-panel .theme-preview {
+  display: block !important;
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  border-radius: 50% !important;
+}
+
+/* Active dot */
+
+.theme-panel .theme-option.active {
+  border-color: var(--primary) !important;
+  background: var(--surface-2) !important;
+  box-shadow: 0 0 0 2px var(--card-border) !important;
+}
+
+/* Hover */
+
+@media (hover: hover) {
+  .theme-panel .theme-option:hover {
+    transform: scale(1.12) !important;
+    background: var(--surface-2) !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .theme-panel {
+    top: 115px !important;
+    right: 8px !important;
+    padding: 5px !important;
+  }
+
+  .theme-panel .theme-option {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+  }
+
+  .theme-panel .theme-preview {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+  }
+}
+
+/* ==========================================
+   STAYFINDER - PREMIUM LISTING DETAILS
+========================================== */
+
+/* RATING + AVAILABILITY */
+
+.listing-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.rating {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rating small {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.availability {
+  font-size: 11px;
+  font-weight: 700;
+  color: #16834a;
+  background: rgba(22, 163, 74, 0.11);
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* PREMIUM PRICE */
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 15px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--card-border);
+}
+
+.price-amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.7px;
+}
+
+.price-period {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================
+   STAYFINDER - LISTING CARD ALIGNMENT
+========================================== */
+
+.listing-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.listing-card > img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.listing-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.listing-info > p:not(.location) {
+  line-height: 1.7;
+}
+
+.listing-info .price {
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.listing-info .details-btn {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .listing-card > img {
+    height: 200px;
+  }
+}
+/* STAYFINDER - IMAGE OPTIMIZATION */
+
+.listing-card > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+/* STAYFINDER - SMOOTH SCROLLING */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
