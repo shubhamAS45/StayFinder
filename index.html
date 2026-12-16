@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StayFinder helps students find rooms, hostels and mess facilities near their college.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="StayFinder | Find Your Perfect Stay">
+<meta property="og:description" content="Find comfortable rooms, hostels and affordable mess facilities near your college.">
+<meta property="og:type" content="website">
+  <title>StayFinder | Find Your Perfect Stay</title>
+ <link rel="shortcut icon" href="./images/stayfinder-logo.png.png" type="image/png">
+<link rel="icon" type="image/png" href="/images/stayfinder-logo.png.png?v=3">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body data-theme="botanical">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="logo">Stay<span>Finder</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#mess">Mess</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <span class="college-tag">GPA · COMPUTER ENGINEERING</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">YOUR STUDENT LIVING PARTNER</span>
+
+      <h1>Find Your Place.<br>
+        <span>Feel At Home.</span>
+      </h1>
+
+      <p>
+        Discover comfortable rooms, hostels and mess facilities
+        near your college. Find a place that feels like home.
+      </p>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search location or property..."
+          aria-label="Search location or property"
+        >
+
+        <select id="typeFilter" aria-label="Property type">
+          <option value="all">All Types</option>
+          <option value="room">Room</option>
+          <option value="hostel">Hostel</option>
+          <option value="mess">Mess</option>
+        </select>
+
+        <select id="maxBudget" aria-label="Maximum budget">
+          <option value="all">Any Budget</option>
+          <option value="2000">Up to ₹2,000</option>
+          <option value="3000">Up to ₹3,000</option>
+          <option value="4000">Up to ₹4,000</option>
+          <option value="5000">Up to ₹5,000</option>
+        </select>
+
+        <button id="searchBtn" type="button">Search</button>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <strong>Rooms</strong>
+          <small>Comfortable stays</small>
+        </div>
+        <div>
+          <strong>Mess</strong>
+          <small>Homely food</small>
+        </div>
+        <div>
+          <strong>Students</strong>
+          <small>Made for you</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-decoration" aria-hidden="true">
+      <div class="hero-circle circle-one"></div>
+      <div class="hero-circle circle-two"></div>
+      <div class="hero-leaf">✦</div>
+    </div>
+  </section>
+
+  <!-- THEME SELECTOR -->
+  <section class="theme-panel" aria-label="Choose website colour theme">
+    <div class="theme-panel-heading">
+      <div>
+        <span class="theme-label">MAKE IT YOUR STYLE</span>
+        <h2>Choose Your Theme</h2>
+        <p>Change the look of StayFinder anytime.</p>
+      </div>
+      <span class="theme-icon">🎨</span>
+    </div>
+
+    <div class="theme-options">
+      <button class="theme-option active"
+        data-theme="botanical" type="button">
+        <span class="theme-preview botanical-preview"></span>
+        <span>Botanical</span>
+      </button>
+
+      <button class="theme-option"
+        data-theme="ocean" type="button">
+        <span class="theme-preview ocean-preview"></span>
+        <span>Ocean</span>
+      </button>
+
+      <button class="theme-option"
+        data-theme="earth" type="button">
+        <span class="theme-preview earth-preview"></span>
+        <span>Earth</span>
+      </button>
+
+      <button class="theme-option"
+        data-theme="lavender" type="button">
+        <span class="theme-preview lavender-preview"></span>
+        <span>Lavender</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="section-heading">
+      <span class="eyebrow">EXPLORE STAYFINDER</span>
+      <h2>What Are You Looking For?</h2>
+      <p>Choose the option that suits your student life.</p>
+    </div>
+
+    <div class="category-grid">
+      <a href="#rooms" class="category-card">
+        <div class="category-icon">⌂</div>
+        <h3>Rooms</h3>
+        <p>Find a comfortable room for your stay.</p>
+        <span class="card-link">Explore Rooms →</span>
+      </a>
+
+      <a href="#mess" class="category-card">
+        <div class="category-icon">♨</div>
+        <h3>Mess</h3>
+        <p>Discover affordable and homely food.</p>
+        <span class="card-link">Explore Mess →</span>
+      </a>
+
+      <a href="#rooms" class="category-card">
+        <div class="category-icon">⌂</div>
+        <h3>Hostels</h3>
+        <p>Explore student-friendly hostel options.</p>
+        <span class="card-link">Explore Hostels →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ROOM AND HOSTEL LISTINGS -->
+  <section class="listings" id="rooms">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR NEXT STAY</span>
+      <h2>Rooms & Hostels</h2>
+      <p>Explore available student accommodation.</p>
+    </div>
+
+    <div class="listing-grid" id="roomListings">
+
+      <!-- ROOM 1 -->
+      <article class="listing-card"
+        data-type="room"
+        data-price="3500"
+        data-search="room ambad furnished student accommodation">
+
+        <img
+          src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900"
+          alt="Comfortable room interior"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <div class="listing-info">
+          <span class="listing-type">ROOM</span>
+          <div class="listing-meta">
+            <span class="rating">⭐ 4.5 <small>/ 5</small></span>
+            <span class="availability">● Available</span>
+          </div>
+
+          <h3>Comfortable Room</h3>
+          <p class="location">📍 Ambad</p>
+          <p>Suitable for students with a comfortable living space.</p>
+
+          <div class="price">
+            <span class="price-amount">₹3,500</span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <button class="details-btn" type="button">View Details</button>
+        </div>
+      </article>
+
+      <!-- HOSTEL -->
+      <article class="listing-card"
+        data-type="hostel"
+        data-price="2500"
+        data-search="hostel jalna student shared accommodation">
+
+        <img
+          src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=900"
+          alt="Student hostel room"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <div class="listing-info">
+          <span class="listing-type">HOSTEL</span>
+          <div class="listing-meta">
+            <span class="rating">⭐ 4.4 <small>/ 5</small></span>
+            <span class="availability">● Available</span>
+          </div>
+
+          <h3>Student Hostel</h3>
+          <p class="location">📍 Jalna</p>
+          <p>Student-friendly shared accommodation.</p>
+
+          <div class="price">
+            <span class="price-amount">₹2,500</span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <button class="details-btn" type="button">View Details</button>
+        </div>
+      </article>
+
+      <!-- SHARED ROOM -->
+      <article class="listing-card"
+        data-type="room"
+        data-price="2000"
+        data-search="shared room sambhajinagar budget student">
+
+        <img
+          src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900"
+          alt="Shared room interior"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <div class="listing-info">
+          <span class="listing-type">SHARED ROOM</span>
+          <div class="listing-meta">
+            <span class="rating">⭐ 4.2 <small>/ 5</small></span>
+            <span class="availability">● Available</span>
+          </div>
+
+          <h3>Budget Shared Room</h3>
+          <p class="location">📍 Sambhajinagar</p>
+          <p>Affordable shared stay for students.</p>
+
+          <div class="price">
+            <span class="price-amount">₹2,000</span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <button class="details-btn" type="button">View Details</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- MESS LISTINGS -->
+  <section class="listings mess-section" id="mess">
+    <div class="section-heading">
+      <span class="eyebrow">GOOD FOOD, GOOD MOOD</span>
+      <h2>Find Your Mess</h2>
+      <p>Discover food options that fit your budget.</p>
+    </div>
+
+    <div class="listing-grid" id="messListings">
+
+      <!-- VEG MESS -->
+      <article class="listing-card"
+        data-type="mess"
+        data-price="2000"
+        data-search="veg mess ambad vegetarian food">
+
+        <img
+          src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+          alt="Vegetarian meal"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <div class="listing-info">
+          <span class="listing-type">VEG MESS</span>
+          <div class="listing-meta">
+            <span class="rating">⭐ 4.6 <small>/ 5</small></span>
+            <span class="availability">● Available</span>
+          </div>
+
+          <h3>Daily Veg Meals</h3>
+          <p class="location">📍 Ambad</p>
+          <p>Simple vegetarian meals for students.</p>
+
+          <div class="price">
+            <span class="price-amount">₹2,000</span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <button class="details-btn" type="button">View Details</button>
+        </div>
+      </article>
+
+      <!-- HOME FOOD -->
+      <article class="listing-card"
+        data-type="mess"
+        data-price="2500"
+        data-search="homestyle food jalna mess">
+
+        <img
+          src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
+          alt="Homestyle food"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <div class="listing-info">
+          <span class="listing-type">HOME FOOD</span>
+          <div class="listing-meta">
+            <span class="rating">⭐ 4.3 <small>/ 5</small></span>
+            <span class="availability">● Available</span>
+          </div>
+
+          <h3>Homestyle Food</h3>
+          <p class="location">📍 Jalna</p>
+          <p>Homestyle food options for students.</p>
+
+          <div class="price">
+            <span class="price-amount">₹2,500</span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <button class="details-btn" type="button">View Details</button>
+        </div>
+      </article>
+
+      <!-- STUDENT MEAL -->
+      <article class="listing-card"
+        data-type="mess"
+        data-price="1800"
+        data-search="student meal sambhajinagar affordable mess">
+
+        <img
+          src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900"
+          alt="Fresh student meal"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <div class="listing-info">
+          <span class="listing-type">STUDENT MEAL</span>
+          <div class="listing-meta">
+            <span class="rating">⭐ 4.5 <small>/ 5</small></span>
+            <span class="availability">● Available</span>
+          </div>
+
+          <h3>Affordable Student Meals</h3>
+          <p class="location">📍 Sambhajinagar</p>
+          <p>Budget-friendly meal option.</p>
+
+          <div class="price">
+            <span class="price-amount">₹1,800</span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <button class="details-btn" type="button">View Details</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- NO RESULTS -->
+  <p id="noResults" class="no-results" hidden>
+    No matching listings found. Try another search.
+  </p>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-content">
+      <span class="eyebrow">ABOUT THIS PROJECT</span>
+      <h2>Built for Student Living.</h2>
+      <p>
+        StayFinder is a student project designed to make it easier
+        to discover rooms, hostels and mess facilities in one place.
+      </p>
+
+      <div class="college-info">
+        <strong>Government Polytechnic, Ambad</strong>
+        <span>Department of Computer Engineering</span>
+        <span>Student Project – StayFinder</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAILS MODAL -->
+  <div class="modal" id="propertyModal" role="dialog"
+    aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal"
+        type="button" aria-label="Close">&times;</button>
+
+      <img id="modalImage" src="" alt="Property image">
+
+      <div class="modal-info">
+        <span class="listing-type" id="modalType"></span>
+        <h2 id="modalTitle">Property Name</h2>
+        <p id="modalLocation"></p>
+        <h3 id="modalPrice"></h3>
+        <p id="modalDescription"></p>
+        <button class="contact-btn" id="contactOwner" type="button">
+          Contact Owner
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="logo">Stay<span>Finder</span></a>
+    <p>Find your place. Feel at home.</p>
+
+    <div class="footer-college">
+      Government Polytechnic, Ambad<br>
+      Computer Engineering Department
+    </div>
+
+    <p class="copyright">
+      © 2026 StayFinder. Student Project.
+    </p>
+  </footer>
+
+</body>
+</html>
