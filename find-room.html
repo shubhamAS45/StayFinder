@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Room | StayFinder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #f8f7fc;
+    color: #25213a;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 20px #24104b0d;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #7546d8;
+}
+
+.back {
+    text-decoration: none;
+    color: #7546d8;
+    font-weight: 700;
+}
+
+.hero {
+    padding: 55px 7% 35px;
+    background: linear-gradient(120deg, #7546d8, #b34cc7);
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    opacity: .9;
+    line-height: 1.6;
+}
+
+.search-box {
+    max-width: 1100px;
+    margin: -20px auto 35px;
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #24104b12;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 15px;
+    position: relative;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e5e0ef;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #7546d8;
+}
+
+.search-btn {
+    align-self: end;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(120deg, #7546d8, #b34cc7);
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px 60px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+}
+
+.section-heading span {
+    color: #888;
+    font-size: 13px;
+}
+
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.room-card {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    border: 1px solid #eee9f5;
+    box-shadow: 0 8px 25px #24104b08;
+}
+
+.room-card h3 {
+    color: #7546d8;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.room-location {
+    color: #777;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.room-price {
+    font-size: 23px;
+    font-weight: 800;
+    color: #25213a;
+    margin-bottom: 14px;
+}
+
+.room-details {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.room-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.room-contact,
+.enquiry-btn,
+.chat-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+}
+
+.room-contact,
+.enquiry-btn {
+    background: linear-gradient(120deg, #7546d8, #b34cc7);
+}
+
+.chat-btn {
+    background: #25213a;
+}
+
+.chat-btn:hover {
+    background: #41345f;
+}
+
+.room-status {
+    display: inline-block;
+    color: #16834a;
+    background: #e9f9ef;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card-actions button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.chat-feedback {
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.enquiry-form {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    background: #faf8ff;
+    border: 1px solid #e8defb;
+    border-radius: 12px;
+}
+
+.enquiry-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #ded5ee;
+    border-radius: 9px;
+    outline: none;
+    resize: vertical;
+    font-size: 14px;
+}
+
+.enquiry-form textarea:focus {
+    border-color: #7546d8;
+}
+
+.enquiry-submit {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: linear-gradient(120deg, #7546d8, #b34cc7);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.enquiry-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.enquiry-message {
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.empty-state {
+    background: white;
+    padding: 55px 20px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #eee9f5;
+    grid-column: 1 / -1;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #888;
+    line-height: 1.6;
+}
+
+#errorState {
+    display: none;
+    color: #d44d65;
+    padding: 20px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #999;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .search-box {
+        margin: -15px 15px 30px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .room-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">StayFinder.</div>
+    <a class="back" href="student-dash.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+    <h1>Find Your Perfect Room 🏠</h1>
+    <p>Explore rooms near your college and discover a comfortable place to stay.</p>
+</section>
+
+<form class="search-box" id="roomSearchForm">
+
+    <div class="field">
+        <label for="roomCity">City / Area</label>
+        <input type="text" id="roomCity" placeholder="Enter city or area">
+    </div>
+
+    <div class="field">
+        <label for="roomType">Room Type</label>
+        <select id="roomType">
+            <option value="">All Room Types</option>
+            <option value="single">Single Sharing</option>
+            <option value="double">Double Sharing</option>
+            <option value="triple">Triple Sharing</option>
+            <option value="hostel">Hostel / PG</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="roomBudget">Monthly Budget</label>
+        <select id="roomBudget">
+            <option value="">Any Budget</option>
+            <option value="3000">Under ₹3,000</option>
+            <option value="5000">Under ₹5,000</option>
+            <option value="8000">Under ₹8,000</option>
+            <option value="10000">Under ₹10,000</option>
+        </select>
+    </div>
+
+    <button class="search-btn" type="submit">Search Rooms</button>
+</form>
+
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Available Rooms</h2>
+        <span id="resultCount">Loading...</span>
+    </div>
+
+    <div class="room-grid" id="roomResults">
+        <div>Loading available rooms...</div>
+    </div>
+
+    <div id="errorState">
+        Unable to load rooms. Please refresh the page.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 StayFinder. Find your place, feel at home.
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged,
+    reload
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    collection,
+    getDocs,
+    doc,
+    getDoc,
+    addDoc,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const roomResults = document.getElementById("roomResults");
+const resultCount = document.getElementById("resultCount");
+const errorState = document.getElementById("errorState");
+
+const searchForm = document.getElementById("roomSearchForm");
+const cityInput = document.getElementById("roomCity");
+const typeInput = document.getElementById("roomType");
+const budgetInput = document.getElementById("roomBudget");
+
+let allRooms = [];
+let currentUser = null;
+let currentProfile = null;
+
+function createTextElement(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text || "";
+    return element;
+}
+
+function showPageMessage(message) {
+    roomResults.innerHTML = "";
+
+    const box = document.createElement("div");
+    box.className = "empty-state";
+
+    box.appendChild(
+        createTextElement("h3", "", message)
+    );
+
+    roomResults.appendChild(box);
+    resultCount.textContent = "";
+}
+
+function createEnquiryForm(room) {
+
+    const formBox = document.createElement("form");
+    formBox.className = "enquiry-form";
+
+    const textarea = document.createElement("textarea");
+    textarea.placeholder = "Write your enquiry to the room owner...";
+    textarea.maxLength = 1000;
+    textarea.required = true;
+
+    const submitBtn = createTextElement(
+        "button",
+        "enquiry-submit",
+        "Send Enquiry"
+    );
+
+    submitBtn.type = "submit";
+
+    const feedback = createTextElement(
+        "p",
+        "enquiry-message",
+        ""
+    );
+
+    formBox.append(textarea, submitBtn, feedback);
+
+    formBox.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const message = textarea.value.trim();
+
+        if (!currentUser || !currentProfile) {
+            feedback.style.color = "#d44d65";
+            feedback.textContent = "Please login with your verified Student account.";
+            return;
+        }
+
+        if (!message) {
+            feedback.style.color = "#d44d65";
+            feedback.textContent = "Please enter your message.";
+            return;
+        }
+
+        if (message.length > 1000) {
+            feedback.style.color = "#d44d65";
+            feedback.textContent = "Message must be under 1000 characters.";
+            return;
+        }
+
+        if (!room.id || !room.ownerId) {
+            feedback.style.color = "#d44d65";
+            feedback.textContent = "Room information is incomplete.";
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        try {
+
+            await addDoc(collection(db, "enquiries"), {
+
+                studentId: currentUser.uid,
+                studentName: currentProfile.fullName || "Student",
+                studentEmail: currentUser.email || "",
+
+                ownerId: room.ownerId,
+                ownerName: room.ownerName || "Room Owner",
+
+                listingId: room.id,
+                listingName: room.roomName || "Room",
+                listingType: "room",
+
+                message: message,
+
+                enquiryStatus: "Pending",
+                ownerReply: "",
+
+                createdAt: new Date().toISOString()
+
+            });
+
+            feedback.style.color = "#16834a";
+            feedback.textContent = "Enquiry sent successfully!";
+
+            textarea.value = "";
+            submitBtn.textContent = "Sent Successfully";
+
+        } catch (error) {
+
+            console.error("Room Enquiry Error:", error);
+
+            feedback.style.color = "#d44d65";
+
+            if (error.code === "permission-denied") {
+                feedback.textContent = "Permission denied. Please check Firestore rules.";
+            } else {
+                feedback.textContent = "Unable to send enquiry: " + (error.message || "Please try again.");
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Enquiry";
+        }
+
+    });
+
+    return formBox;
+}
+
+/* START OR OPEN CHAT */
+
+async function startChat(room, button, feedback) {
+
+    if (!currentUser || !currentProfile) {
+        feedback.style.color = "#d44d65";
+        feedback.textContent = "Please login with your verified Student account.";
+        return;
+    }
+
+    if (!room.id || !room.ownerId) {
+        feedback.style.color = "#d44d65";
+        feedback.textContent = "Room information is incomplete.";
+        return;
+    }
+
+    if (room.ownerId === currentUser.uid) {
+        feedback.style.color = "#d44d65";
+        feedback.textContent = "You cannot start a chat with your own listing.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Opening Chat...";
+
+    feedback.textContent = "";
+
+    try {
+
+        const conversationsRef = collection(db, "conversations");
+
+        const existingQuery = query(
+            conversationsRef,
+            where("studentId", "==", currentUser.uid),
+            where("ownerId", "==", room.ownerId),
+            where("listingId", "==", room.id),
+            where("participants", "array-contains", currentUser.uid)
+        );
+
+        const existingSnapshot = await getDocs(existingQuery);
+
+        let conversationId;
+
+        if (!existingSnapshot.empty) {
+
+            conversationId = existingSnapshot.docs[0].id;
+
+        } else {
+
+            const participants = [
+                currentUser.uid,
+                room.ownerId
+            ];
+
+            const conversationRef = await addDoc(
+                conversationsRef,
+                {
+
+                    studentId: currentUser.uid,
+                    studentName: currentProfile.fullName || "Student",
+
+                    ownerId: room.ownerId,
+                    ownerName: room.ownerName || "Room Owner",
+
+                    listingId: room.id,
+                    listingName: room.roomName || "Room",
+                    listingType: "room",
+
+                    participants: participants,
+
+                    lastMessage: "",
+                    lastMessageAt: new Date().toISOString(),
+                    lastSenderId: "",
+
+                    createdAt: new Date().toISOString()
+
+                }
+            );
+
+            conversationId = conversationRef.id;
+        }
+
+        window.location.href =
+            `chat.html?conversationId=${encodeURIComponent(conversationId)}`;
+
+    } catch (error) {
+
+        console.error("Start Chat Error:", error);
+
+        feedback.style.color = "#d44d65";
+
+        if (error.code === "permission-denied") {
+            feedback.textContent = "Chat permission denied. Please check Firestore rules.";
+        } else if (error.code === "failed-precondition") {
+            feedback.textContent = "A Firestore index may be required. Check the Firebase error details.";
+        } else {
+            feedback.textContent = "Unable to open chat. " + (error.message || "Please try again.");
+        }
+
+        button.disabled = false;
+        button.textContent = "💬 Chat with Owner";
+    }
+}
+
+function renderRooms(rooms) {
+
+    roomResults.innerHTML = "";
+    resultCount.textContent = `${rooms.length} results`;
+
+    if (rooms.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+
+        empty.append(
+            createTextElement("div", "empty-icon", "🏠"),
+            createTextElement("h3", "", "No Room Listings Found"),
+            createTextElement(
+                "p",
+                "",
+                "Try changing your search filters or check again later."
+            )
+        );
+
+        roomResults.appendChild(empty);
+        return;
+    }
+
+    rooms.forEach((room) => {
+
+        const card = document.createElement("article");
+        card.className = "room-card";
+
+        const status = createTextElement(
+            "span",
+            "room-status",
+            "● Available"
+        );
+
+        const heading = createTextElement(
+            "h3",
+            "",
+            room.roomName || "Room Listing"
+        );
+
+        const location = createTextElement(
+            "p",
+            "room-location",
+            `📍 ${room.area || ""}, ${room.city || ""}`
+        );
+
+        const price = createTextElement(
+            "div",
+            "room-price",
+            `₹${Number(room.monthlyRent || 0).toLocaleString("en-IN")} / month`
+        );
+
+        const details = document.createElement("div");
+        details.className = "room-details";
+
+        details.append(
+            createTextElement("p", "", `🏠 Room Type: ${room.roomType || "Not specified"}`),
+            createTextElement("p", "", `👥 Capacity: ${room.capacity || "Not specified"}`),
+            createTextElement("p", "", `👤 Suitable for: ${room.accommodationFor || "Not specified"}`),
+            createTextElement("p", "", `✨ Facilities: ${room.facilities || "Not specified"}`),
+            createTextElement("p", "", `📌 Address: ${room.address || "Not specified"}`)
+        );
+
+        const description = createTextElement(
+            "p",
+            "room-description",
+            room.description || "No description provided."
+        );
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        if (room.contact && /^[6-9]\d{9}$/.test(String(room.contact))) {
+
+            const contactBtn = document.createElement("a");
+
+            contactBtn.className = "room-contact";
+            contactBtn.href = `tel:${room.contact}`;
+            contactBtn.textContent = "Contact Owner";
+
+            actions.appendChild(contactBtn);
+        }
+
+        /* CHAT BUTTON */
+
+        const chatBtn = createTextElement(
+            "button",
+            "chat-btn",
+            "💬 Chat with Owner"
+        );
+
+        chatBtn.type = "button";
+
+        const chatFeedback = createTextElement(
+            "p",
+            "chat-feedback",
+            ""
+        );
+
+        chatBtn.addEventListener("click", () => {
+            startChat(room, chatBtn, chatFeedback);
+        });
+
+        actions.appendChild(chatBtn);
+
+        /* ENQUIRY BUTTON */
+
+        const enquiryBtn = createTextElement(
+            "button",
+            "enquiry-btn",
+            "Send Enquiry"
+        );
+
+        enquiryBtn.type = "button";
+
+        const enquiryForm = createEnquiryForm(room);
+
+        enquiryBtn.addEventListener("click", () => {
+
+            const isOpen = enquiryForm.style.display === "block";
+
+            enquiryForm.style.display = isOpen ? "none" : "block";
+
+            enquiryBtn.textContent = isOpen
+                ? "Send Enquiry"
+                : "Close Enquiry";
+
+        });
+
+        actions.appendChild(enquiryBtn);
+
+        card.append(
+            status,
+            heading,
+            location,
+            price,
+            details,
+            description,
+            actions,
+            chatFeedback,
+            enquiryForm
+        );
+
+        roomResults.appendChild(card);
+
+    });
+}
+
+function applyFilters() {
+
+    const city = cityInput.value.trim().toLowerCase();
+    const type = typeInput.value.toLowerCase();
+    const budget = Number(budgetInput.value);
+
+    const filteredRooms = allRooms.filter((room) => {
+
+        const location =
+            `${room.city || ""} ${room.area || ""}`.toLowerCase();
+
+        const cityMatch =
+            !city || location.includes(city);
+
+        const typeMatch =
+            !type || String(room.roomType || "").toLowerCase() === type;
+
+        const budgetMatch =
+            !budget || Number(room.monthlyRent) < budget;
+
+        return cityMatch && typeMatch && budgetMatch;
+
+    });
+
+    renderRooms(filteredRooms);
+}
+
+async function loadRooms() {
+
+    try {
+
+        const snapshot = await getDocs(
+            collection(db, "roomListings")
+        );
+
+        allRooms = [];
+
+        snapshot.forEach((roomDoc) => {
+
+            const room = roomDoc.data();
+
+            if (room.status === "Active") {
+
+                allRooms.push({
+                    ...room,
+                    id: roomDoc.id
+                });
+
+            }
+
+        });
+
+        renderRooms(allRooms);
+
+    } catch (error) {
+
+        console.error("Room Loading Error:", error);
+        errorState.style.display = "block";
+        resultCount.textContent = "Error";
+
+    }
+}
+
+/* AUTHENTICATION */
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        currentUser = null;
+        currentProfile = null;
+
+        showPageMessage(
+            "Please login to your verified Student account."
+        );
+
+        return;
+    }
+
+    try {
+
+        await reload(user);
+
+        if (!user.emailVerified) {
+
+            currentUser = null;
+            currentProfile = null;
+
+            showPageMessage(
+                "Please verify your email before accessing room listings."
+            );
+
+            return;
+        }
+
+        const profileSnap = await getDoc(
+            doc(db, "users", user.uid)
+        );
+
+        if (!profileSnap.exists()) {
+
+            currentUser = null;
+            currentProfile = null;
+
+            showPageMessage("Student profile not found.");
+            return;
+        }
+
+        const profile = profileSnap.data();
+
+        if (profile.accountType !== "student") {
+
+            currentUser = null;
+            currentProfile = null;
+
+            showPageMessage(
+                "Please login using your Student account."
+            );
+
+            return;
+        }
+
+        currentUser = user;
+        currentProfile = profile;
+
+        await loadRooms();
+
+    } catch (error) {
+
+        console.error("Authentication Error:", error);
+
+        showPageMessage(
+            "Unable to verify your account. Please login again."
+        );
+
+    }
+
+});
+
+/* SEARCH FILTER */
+
+searchForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+    applyFilters();
+
+});
+
+</script>
+
+</body>
+</html>

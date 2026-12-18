@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Forgot Password | StayFinder</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f0ff, #fff4f8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .forgot-container {
+            width: 100%;
+            max-width: 460px;
+            background: #fff;
+            padding: 45px 38px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(75, 40, 120, 0.12);
+            text-align: center;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #7138b8;
+            margin-bottom: 35px;
+        }
+
+        .icon-circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #f1e7ff;
+            color: #7138b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 22px;
+        }
+
+        h1 {
+            font-size: 27px;
+            color: #29213a;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #81798d;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #393044;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e7e0ef;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #8b50ce;
+            box-shadow: 0 0 0 3px rgba(139, 80, 206, 0.10);
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7138b8, #a34bc5);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(113, 56, 184, 0.22);
+        }
+
+        .reset-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #resetMessage {
+            font-size: 13px;
+            margin-top: 17px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 28px;
+            color: #7138b8;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .forgot-container {
+                padding: 35px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="forgot-container">
+
+        <div class="brand">StayFinder.</div>
+
+        <div class="icon-circle">🔐</div>
+
+        <h1>Forgot Password?</h1>
+
+        <p class="description">
+            Don't worry! Enter your registered email address
+            and we'll send you a secure password reset link.
+        </p>
+
+        <form id="forgotForm">
+
+            <div class="form-group">
+
+                <label for="forgotEmail">
+                    Registered Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="forgotEmail"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="reset-btn" id="resetBtn">
+                Send Reset Link
+            </button>
+
+        </form>
+
+        <p id="resetMessage" aria-live="polite"></p>
+
+        <a href="login.html" class="back-link">
+            ← Back to Login
+        </a>
+
+    </main>
+
+    <script type="module" src="forgot-pass.js"></script>
+
+</body>
+</html>

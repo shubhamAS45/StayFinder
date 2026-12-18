@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard | StayFinder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f6fc;
+    color: #29213a;
+}
+
+.navbar {
+    min-height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6%;
+    box-shadow: 0 3px 20px rgba(40,20,70,0.05);
+    gap: 15px;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #7138b8;
+    font-weight: 700;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #eee2ff;
+    color: #7138b8;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.nav-btn {
+    border: 1px solid #e8d9f7;
+    background: white;
+    color: #7138b8;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #7138b8;
+    color: white;
+}
+
+.main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 6%;
+}
+
+.welcome {
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: #81798d;
+    font-size: 15px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#7138b8,#a34bc5);
+    padding: 38px;
+    border-radius: 22px;
+    color: white;
+    margin-bottom: 38px;
+}
+
+.hero h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.9;
+    max-width: 550px;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.search-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #eee8f5;
+    box-shadow: 0 8px 25px rgba(50,30,80,0.04);
+    transition: 0.3s;
+}
+
+.search-card:hover {
+    transform: translateY(-4px);
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #f1e7ff;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.search-card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.search-card p {
+    color: #81798d;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.card-btn {
+    display: inline-block;
+    background: #7138b8;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.coming-soon {
+    margin-top: 35px;
+    padding: 22px;
+    background: white;
+    border: 1px solid #eee8f5;
+    border-radius: 16px;
+    color: #81798d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* MY ENQUIRIES */
+
+.enquiries-section {
+    margin-top: 40px;
+}
+
+.enquiries-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.enquiry-card {
+    background: white;
+    border: 1px solid #eee8f5;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(50,30,80,0.04);
+}
+
+.enquiry-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.enquiry-meta {
+    color: #81798d;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.enquiry-message,
+.owner-reply {
+    background: #f8f6fc;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.owner-reply {
+    background: #f1e7ff;
+}
+
+.enquiry-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fff3d6;
+    color: #986400;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.enquiry-status.responded {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.enquiries-empty {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #eee8f5;
+    color: #81798d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#enquiriesMessage {
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+/* MODAL */
+
+.profile-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(25,15,40,0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.profile-box {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    margin: auto;
+}
+
+.profile-box h2 {
+    color: #7138b8;
+    font-family: 'Playfair Display',serif;
+    margin-bottom: 22px;
+}
+
+.profile-detail {
+    padding: 13px 0;
+    border-bottom: 1px solid #eee8f5;
+}
+
+.profile-detail small {
+    display: block;
+    color: #938ba0;
+    margin-bottom: 5px;
+}
+
+.profile-detail strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-btn, .save-btn {
+    background: #7138b8;
+    color: white;
+}
+
+.close-btn, .cancel-btn {
+    background: #f1e7ff;
+    color: #7138b8;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e5dced;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #7138b8;
+}
+
+#editMessage {
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #938ba0;
+    font-size: 13px;
+}
+
+@media(max-width:650px) {
+    .navbar {
+        padding: 12px 5%;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .nav-right {
+        gap: 7px;
+    }
+
+    .profile {
+        gap: 6px;
+    }
+
+    .avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .profile-name {
+        font-size: 11px;
+        max-width: 65px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .nav-btn {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .main {
+        padding: 30px 5%;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .hero {
+        padding: 27px 22px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-box {
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="brand">StayFinder.</div>
+
+    <div class="nav-right">
+
+        <div class="profile">
+            <div class="avatar" id="studentAvatar">S</div>
+            <strong class="profile-name" id="studentLabel">Student</strong>
+        </div>
+
+        <button class="nav-btn" id="profileBtn" type="button">
+            My Profile
+        </button>
+
+        <button class="nav-btn" id="logoutBtn" type="button">
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+<main class="main">
+
+    <section class="welcome">
+        <h1 id="welcomeTitle">Welcome to StayFinder 👋</h1>
+        <p>Find your comfortable place to stay near your college.</p>
+    </section>
+
+    <section class="hero">
+        <h2>Your New Stay Starts Here.</h2>
+        <p>
+            Discover trusted mess services and comfortable rooms
+            near your college. Everything you need, in one place.
+        </p>
+    </section>
+
+    <h2 class="section-title">Explore StayFinder</h2>
+
+    <section class="search-grid">
+
+        <div class="search-card">
+            <div class="card-icon">🍽️</div>
+            <h3>Find a Mess</h3>
+            <p>
+                Explore nearby mess services, food options
+                and monthly meal plans.
+            </p>
+            <a href="find-mess.html" class="card-btn">Explore Mess</a>
+        </div>
+
+        <div class="search-card">
+            <div class="card-icon">🏠</div>
+            <h3>Find a Room</h3>
+            <p>
+                Discover rooms, rental options and
+                accommodation near your college.
+            </p>
+            <a href="find-room.html" class="card-btn">Explore Rooms</a>
+        </div>
+
+    </section>
+
+    <!-- MY ENQUIRIES -->
+
+    <section class="enquiries-section">
+
+        <h2 class="section-title">My Enquiries</h2>
+
+        <p id="enquiriesMessage" role="status" aria-live="polite"></p>
+
+        <div id="enquiryEmpty" class="enquiries-empty">
+            You haven't sent any enquiries yet.
+            Explore Mess and Room listings to get started!
+        </div>
+
+        <div id="myEnquiriesList" class="enquiries-grid"></div>
+
+    </section>
+
+    <section class="coming-soon">
+        <strong>More features coming soon!</strong>
+        <p>
+            Saved Listings, Student Profile
+            and Direct Owner Contact.
+        </p>
+    </section>
+
+</main>
+
+<!-- PROFILE VIEW MODAL -->
+
+<div class="profile-modal" id="profileModal">
+
+    <div class="profile-box">
+
+        <h2>My Profile</h2>
+
+        <div class="profile-detail">
+            <small>Full Name</small>
+            <strong id="profileName">Loading...</strong>
+        </div>
+
+        <div class="profile-detail">
+            <small>Email Address</small>
+            <strong id="profileEmail">Loading...</strong>
+        </div>
+
+        <div class="profile-detail">
+            <small>Mobile Number</small>
+            <strong id="profileMobile">Loading...</strong>
+        </div>
+
+        <div class="profile-detail">
+            <small>College Name</small>
+            <strong id="profileCollege">Loading...</strong>
+        </div>
+
+        <div class="profile-detail">
+            <small>Account Type</small>
+            <strong>Student</strong>
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="action-btn edit-btn" id="editProfileBtn" type="button">
+                Edit Profile
+            </button>
+
+            <button class="action-btn close-btn" id="closeProfile" type="button">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="profile-modal" id="editModal">
+
+    <div class="profile-box">
+
+        <h2>Edit Profile</h2>
+
+        <form id="editProfileForm">
+
+            <div class="form-group">
+                <label for="editName">Full Name</label>
+                <input type="text" id="editName" maxlength="80" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editMobile">Mobile Number</label>
+                <input type="tel" id="editMobile" maxlength="10"
+                       inputmode="numeric" pattern="[6-9][0-9]{9}"
+                       placeholder="10 digit mobile number">
+            </div>
+
+            <div class="form-group">
+                <label for="editCollege">College Name</label>
+                <input type="text" id="editCollege" maxlength="120" required>
+            </div>
+
+            <p id="editMessage" role="status" aria-live="polite"></p>
+
+            <div class="modal-actions">
+
+                <button class="action-btn save-btn" id="saveProfileBtn" type="submit">
+                    Save Changes
+                </button>
+
+                <button class="action-btn cancel-btn" id="cancelEdit" type="button">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 StayFinder. All rights reserved.
+</footer>
+
+<script type="module" src="student-dash.js"></script>
+
+</body>
+</html>

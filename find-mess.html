@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Find Mess | StayFinder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #f8f7fc;
+    color: #25213a;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 20px #24104b0d;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #7546d8;
+}
+
+.back {
+    text-decoration: none;
+    color: #7546d8;
+    font-weight: 700;
+}
+
+.hero {
+    padding: 55px 7% 35px;
+    background: linear-gradient(120deg, #7546d8, #b34cc7);
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    opacity: .9;
+    line-height: 1.6;
+}
+
+.search-box {
+    max-width: 1100px;
+    margin: -20px auto 35px;
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #24104b12;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    position: relative;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select,
+.enquiry-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e5e0ef;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+}
+
+.field input:focus,
+.field select:focus,
+.enquiry-form textarea:focus {
+    border-color: #7546d8;
+}
+
+.search-btn,
+.enquiry-btn,
+.send-btn,
+.chat-btn {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(120deg, #7546d8, #b34cc7);
+    cursor: pointer;
+}
+
+.search-btn {
+    align-self: end;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px 60px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+}
+
+.section-heading span {
+    color: #888;
+    font-size: 13px;
+}
+
+.mess-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.mess-card {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid #eee9f5;
+    box-shadow: 0 8px 25px #24104b08;
+    transition: .25s;
+}
+
+.mess-card:hover {
+    transform: translateY(-3px);
+}
+
+.mess-card h3 {
+    color: #7546d8;
+    font-size: 21px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.mess-tag {
+    display: inline-block;
+    background: #f1eaff;
+    color: #7546d8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.mess-info {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.mess-price {
+    font-size: 23px;
+    color: #242039;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.mess-description {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.contact-btn {
+    display: inline-block;
+    margin-top: 17px;
+    margin-right: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: #f1eaff;
+    color: #7546d8;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.enquiry-btn,
+.chat-btn {
+    margin-top: 17px;
+    font-size: 13px;
+}
+
+.chat-btn {
+    background: linear-gradient(120deg, #5525b9, #9236cf);
+    margin-right: 7px;
+}
+
+.chat-btn:disabled,
+.enquiry-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.enquiry-form {
+    display: none;
+    margin-top: 18px;
+    padding: 17px;
+    background: #faf8ff;
+    border: 1px solid #eee5ff;
+    border-radius: 13px;
+}
+
+.enquiry-form.show {
+    display: block;
+}
+
+.enquiry-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.enquiry-form textarea {
+    min-height: 100px;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+
+.send-btn {
+    width: 100%;
+}
+
+.send-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.enquiry-message {
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.empty-state {
+    background: white;
+    padding: 55px 20px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #eee9f5;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #888;
+    line-height: 1.6;
+}
+
+.status-message {
+    text-align: center;
+    color: #7546d8;
+    padding: 20px;
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #999;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .search-box {
+        margin: -15px 15px 30px;
+        grid-template-columns: 1fr;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 45px 6% 35px;
+    }
+
+    .mess-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">StayFinder.</div>
+    <a class="back" href="student-dash.html">← Dashboard</a>
+</header>
+
+<section class="hero">
+    <h1>Find Your Perfect Mess 🍱</h1>
+    <p>Discover nearby mess facilities and find food options that fit your needs.</p>
+</section>
+
+<form class="search-box" id="messSearchForm">
+
+    <div class="field">
+        <label for="messCity">City / Area</label>
+        <input type="text" id="messCity" placeholder="Enter city or area">
+    </div>
+
+    <div class="field">
+        <label for="messType">Mess Type</label>
+        <select id="messType">
+            <option value="">All Mess Types</option>
+            <option value="veg">Pure Veg</option>
+            <option value="non-veg">Non-Veg</option>
+            <option value="both">Veg + Non-Veg</option>
+        </select>
+    </div>
+
+    <button class="search-btn" type="submit">Search Mess</button>
+
+</form>
+
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Available Mess</h2>
+        <span id="resultCount">Loading...</span>
+    </div>
+
+    <div id="statusMessage" class="status-message">
+        Checking your account...
+    </div>
+
+    <div class="mess-grid" id="messResults"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">🍽️</div>
+        <h3>No Mess Listings Found</h3>
+        <p>Try another city, area or mess type.</p>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 StayFinder. Find your place, feel at home.
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged,
+    reload
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    collection,
+    getDocs,
+    doc,
+    getDoc,
+    addDoc,
+    query,
+    where,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const searchForm = document.getElementById("messSearchForm");
+const cityInput = document.getElementById("messCity");
+const typeInput = document.getElementById("messType");
+
+const messResults = document.getElementById("messResults");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+const statusMessage = document.getElementById("statusMessage");
+
+let allMessListings = [];
+let currentUser = null;
+let currentProfile = null;
+
+// SAFE TEXT
+function addText(parent, tag, className, value) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = value || "";
+    parent.appendChild(element);
+    return element;
+}
+
+// START OR OPEN CHAT
+async function startChat(mess, button, feedback) {
+
+    if (!currentUser || !currentProfile ||
+        currentProfile.accountType !== "student") {
+
+        feedback.textContent = "Please login with a Student account.";
+        feedback.style.color = "#d44d65";
+        return;
+    }
+
+    if (!mess.ownerId || mess.ownerId === currentUser.uid) {
+        feedback.textContent = "You cannot start a chat with yourself.";
+        feedback.style.color = "#d44d65";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Opening Chat...";
+
+    try {
+
+        const conversationsRef = collection(db, "conversations");
+
+        const existingQuery = query(
+            conversationsRef,
+            where("studentId", "==", currentUser.uid),
+            where("ownerId", "==", mess.ownerId),
+            where("listingId", "==", mess.id),
+            where("participants", "array-contains", currentUser.uid)
+        );
+
+        const existingSnapshot = await getDocs(existingQuery);
+
+        let conversationId;
+
+        if (!existingSnapshot.empty) {
+
+            conversationId = existingSnapshot.docs[0].id;
+
+        } else {
+
+            const newConversation = await addDoc(
+                conversationsRef,
+                {
+                    studentId: currentUser.uid,
+                    studentName: currentProfile.fullName || "Student",
+
+                    ownerId: mess.ownerId,
+                    ownerName: mess.ownerName || "Mess Owner",
+
+                    listingId: mess.id,
+                    listingName: mess.messName || "Mess",
+                    listingType: "mess",
+
+                    participants: [
+                        currentUser.uid,
+                        mess.ownerId
+                    ],
+
+                    lastMessage: "",
+                    lastMessageAt: serverTimestamp(),
+                    lastSenderId: "",
+
+                    createdAt: serverTimestamp()
+                }
+            );
+
+            conversationId = newConversation.id;
+        }
+
+        window.location.href =
+            "chat.html?conversationId=" +
+            encodeURIComponent(conversationId);
+
+    } catch (error) {
+
+        console.error("Start Chat Error:", error);
+
+        feedback.textContent =
+            error.code === "permission-denied"
+                ? "Chat permission denied. Please check Firestore Rules."
+                : error.code === "failed-precondition"
+                ? "Firestore index required. Please check Firebase console."
+                : "Unable to open chat. Please try again.";
+
+        feedback.style.color = "#d44d65";
+
+        button.disabled = false;
+        button.textContent = "💬 Chat with Owner";
+    }
+}
+
+// SEND ENQUIRY
+async function sendEnquiry(mess, message, button, feedback) {
+
+    if (!currentUser || !currentProfile ||
+        currentProfile.accountType !== "student") {
+
+        feedback.textContent = "Please login with a Student account.";
+        feedback.style.color = "#d44d65";
+        return;
+    }
+
+    if (!message.trim()) {
+        feedback.textContent = "Please enter your enquiry message.";
+        feedback.style.color = "#d44d65";
+        return;
+    }
+
+    if (message.trim().length > 1000) {
+        feedback.textContent = "Message must be under 1000 characters.";
+        feedback.style.color = "#d44d65";
+        return;
+    }
+
+    if (!mess.ownerId) {
+        feedback.textContent = "Owner information is missing.";
+        feedback.style.color = "#d44d65";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+
+        await addDoc(collection(db, "enquiries"), {
+            studentId: currentUser.uid,
+            studentName: currentProfile.fullName || "Student",
+            studentEmail: currentUser.email || "",
+
+            ownerId: mess.ownerId,
+            ownerName: mess.ownerName || "Mess Owner",
+
+            listingId: mess.id,
+            listingName: mess.messName || "Mess",
+            listingType: "mess",
+
+            message: message.trim(),
+
+            enquiryStatus: "Pending",
+            ownerReply: "",
+            createdAt: new Date().toISOString()
+        });
+
+        feedback.textContent = "Enquiry sent successfully!";
+        feedback.style.color = "#16834a";
+        button.textContent = "Enquiry Sent";
+
+    } catch (error) {
+
+        console.error("Enquiry Error:", error);
+
+        feedback.textContent =
+            "Unable to send enquiry. Please try again.";
+
+        feedback.style.color = "#d44d65";
+
+        button.disabled = false;
+        button.textContent = "Send Enquiry";
+    }
+}
+
+// DISPLAY MESS CARDS
+function displayMess(listings) {
+
+    messResults.innerHTML = "";
+
+    resultCount.textContent = `${listings.length} results`;
+
+    emptyState.hidden = listings.length !== 0;
+
+    listings.forEach((mess) => {
+
+        const card = document.createElement("article");
+        card.className = "mess-card";
+
+        addText(card, "h3", "", mess.messName || "Mess");
+
+        addText(
+            card,
+            "span",
+            "mess-tag",
+            (mess.messType || "Not specified").toUpperCase()
+        );
+
+        const info = document.createElement("div");
+        info.className = "mess-info";
+
+        addText(info, "p", "", `📍 ${mess.area || ""}, ${mess.city || ""}`);
+        addText(info, "p", "", `🍽️ Meal Plan: ${mess.mealPlan || "Not specified"}`);
+        addText(info, "p", "", `🏠 Address: ${mess.address || "Not provided"}`);
+        addText(info, "p", "", `👤 Owner: ${mess.ownerName || "Mess Owner"}`);
+
+        card.appendChild(info);
+
+        addText(
+            card,
+            "div",
+            "mess-price",
+            `₹${Number(mess.monthlyPrice || 0).toLocaleString("en-IN")} / month`
+        );
+
+        if (mess.description) {
+            addText(card, "p", "mess-description", mess.description);
+        }
+
+        // CONTACT BUTTON
+        if (mess.contact) {
+
+            const contact = document.createElement("a");
+            contact.className = "contact-btn";
+            contact.textContent = "Contact Mess Owner";
+
+            const phone = String(mess.contact).replace(/[\s()+-]/g, "");
+
+            if (/^\d{10}$/.test(phone)) {
+                contact.href = `tel:${phone}`;
+            } else {
+                contact.href = "#";
+                contact.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    alert("Contact number is not valid.");
+                });
+            }
+
+            card.appendChild(contact);
+        }
+
+        // CHAT BUTTON
+        if (currentProfile?.accountType === "student") {
+
+            const chatButton = document.createElement("button");
+            chatButton.type = "button";
+            chatButton.className = "chat-btn";
+            chatButton.textContent = "💬 Chat with Owner";
+
+            const chatFeedback = document.createElement("p");
+            chatFeedback.className = "enquiry-message";
+
+            chatButton.addEventListener("click", () => {
+                startChat(mess, chatButton, chatFeedback);
+            });
+
+            card.append(chatButton, chatFeedback);
+        }
+
+        // ENQUIRY BUTTON
+        const enquiryButton = document.createElement("button");
+        enquiryButton.type = "button";
+        enquiryButton.className = "enquiry-btn";
+        enquiryButton.textContent = "Send Enquiry";
+
+        const enquiryForm = document.createElement("form");
+        enquiryForm.className = "enquiry-form";
+
+        const label = document.createElement("label");
+        label.textContent = "Your Message";
+
+        const textarea = document.createElement("textarea");
+        textarea.placeholder = "Hello, I am interested in your mess. Please share more details.";
+        textarea.maxLength = 1000;
+        textarea.required = true;
+
+        const sendButton = document.createElement("button");
+        sendButton.type = "submit";
+        sendButton.className = "send-btn";
+        sendButton.textContent = "Send Enquiry";
+
+        const feedback = document.createElement("p");
+        feedback.className = "enquiry-message";
+
+        enquiryForm.append(label, textarea, sendButton, feedback);
+
+        enquiryButton.addEventListener("click", () => {
+
+            if (currentProfile?.accountType !== "student") {
+                alert("Please login with your Student account.");
+                return;
+            }
+
+            enquiryForm.classList.toggle("show");
+        });
+
+        enquiryForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            await sendEnquiry(mess, textarea.value, sendButton, feedback);
+        });
+
+        card.append(enquiryButton, enquiryForm);
+
+        messResults.appendChild(card);
+    });
+}
+
+// SEARCH FILTER
+function filterMess() {
+
+    const searchText = cityInput.value.trim().toLowerCase();
+    const selectedType = typeInput.value.toLowerCase();
+
+    const filtered = allMessListings.filter((mess) => {
+
+        const city = (mess.city || "").toLowerCase();
+        const area = (mess.area || "").toLowerCase();
+        const type = (mess.messType || "").toLowerCase();
+
+        const matchesLocation =
+            !searchText ||
+            city.includes(searchText) ||
+            area.includes(searchText);
+
+        const matchesType =
+            !selectedType || type === selectedType;
+
+        return matchesLocation && matchesType;
+    });
+
+    displayMess(filtered);
+}
+
+// LOAD FIREBASE LISTINGS
+async function loadMessListings() {
+
+    try {
+
+        statusMessage.textContent = "Loading mess listings...";
+
+        const snapshot = await getDocs(
+            collection(db, "messListings")
+        );
+
+        allMessListings = snapshot.docs.map((document) => ({
+            id: document.id,
+            ...document.data()
+        }));
+
+        allMessListings = allMessListings.filter(
+            (mess) => mess.status === "Active"
+        );
+
+        allMessListings.sort((a, b) =>
+            (b.createdAt || "").localeCompare(a.createdAt || "")
+        );
+
+        statusMessage.textContent = "";
+
+        displayMess(allMessListings);
+
+    } catch (error) {
+
+        console.error("Firebase Mess Loading Error:", error);
+
+        statusMessage.textContent =
+            "Unable to load listings. Please login with a verified account and try again.";
+
+        resultCount.textContent = "Error";
+        emptyState.hidden = true;
+    }
+}
+
+// SEARCH FORM
+searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    filterMess();
+});
+
+// AUTHENTICATION
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        statusMessage.textContent =
+            "Please login with your verified account to view listings.";
+
+        resultCount.textContent = "Login required";
+        return;
+    }
+
+    try {
+
+        await reload(user);
+
+        if (!user.emailVerified) {
+            statusMessage.textContent =
+                "Please verify your email before continuing.";
+            return;
+        }
+
+        currentUser = user;
+
+        const profileSnapshot = await getDoc(
+            doc(db, "users", user.uid)
+        );
+
+        if (!profileSnapshot.exists()) {
+            statusMessage.textContent =
+                "Your account profile was not found.";
+            return;
+        }
+
+        currentProfile = profileSnapshot.data();
+
+        statusMessage.textContent =
+            currentProfile.accountType === "student"
+                ? "Welcome! Chat with Mess Owners or send enquiries."
+                : "Browse available Mess listings.";
+
+        await loadMessListings();
+
+    } catch (error) {
+
+        console.error("Authentication Error:", error);
+
+        statusMessage.textContent =
+            "Unable to verify your account. Please try again.";
+
+        statusMessage.style.color = "#d44d65";
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+/* =====================================================
+   STAYFINDER — PREMIUM AUTHENTICATION DESIGN
+   REGISTER PAGE UPGRADE
+   Theme: Luxury Purple / Soft White
+===================================================== */
+
+:root {
+    --auth-primary: #7652c8;
+    --auth-dark: #24183f;
+    --auth-light: #f6f3fc;
+    --auth-border: #e9e3f3;
+    --auth-text: #28213b;
+    --auth-muted: #89839b;
+}
+
+/* REGISTER CONTAINER */
+
+.register-box {
+    width: min(100% - 36px, 560px);
+    margin: 45px auto;
+    padding: 34px;
+    background: #ffffff;
+    border: 1px solid #eee9f6;
+    border-radius: 24px;
+    box-shadow: 0 18px 55px rgba(48, 31, 82, 0.09);
+    box-sizing: border-box;
+}
+
+/* SECTION LABEL */
+
+.section-label {
+    display: block;
+    margin: 26px 0 14px;
+    color: var(--auth-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ACCOUNT SELECTION */
+
+.account-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin: 16px 0 28px;
+}
+
+.account-card {
+    position: relative;
+    min-height: 145px;
+    padding: 19px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    background: linear-gradient(145deg, #ffffff, #faf8ff);
+    border: 1.5px solid var(--auth-border);
+    border-radius: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--auth-primary);
+    box-shadow: 0 12px 25px rgba(118, 82, 200, 0.12);
+}
+
+.account-card:has(input:checked) {
+    background: linear-gradient(145deg, #f4efff, #ebe2ff);
+    border: 2px solid var(--auth-primary);
+    box-shadow: 0 8px 25px rgba(118, 82, 200, 0.15);
+}
+
+.account-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.account-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #f0eaff;
+    border-radius: 14px;
+    font-size: 26px;
+}
+
+.account-card strong {
+    color: var(--auth-dark);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.account-card small {
+    color: var(--auth-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* FORM FIELDS */
+
+.register-box input:not([type="radio"]):not([type="checkbox"]),
+.register-box select {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    background: #fbfaff;
+    border: 1.5px solid var(--auth-border);
+    border-radius: 11px;
+    color: var(--auth-text);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.register-box input:focus,
+.register-box select:focus {
+    border-color: var(--auth-primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(118, 82, 200, 0.09);
+}
+
+.register-box input::placeholder {
+    color: #aaa4b8;
+}
+
+/* MOBILE NUMBER */
+
+.mobile-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.country-code {
+    flex-shrink: 0;
+    height: 50px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0eaff;
+    border: 1px solid #e2d7f7;
+    border-radius: 11px;
+    color: var(--auth-primary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.mobile-row input {
+    flex: 1;
+}
+
+/* OTP VERIFICATION CARD */
+
+.otp-card {
+    margin: 26px 0;
+    padding: 23px;
+    background: linear-gradient(140deg, #faf8ff, #f1ebff);
+    border: 1px solid #e6dcf8;
+    border-radius: 19px;
+}
+
+.otp-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.otp-icon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #e7dcff;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.otp-heading strong {
+    display: block;
+    color: var(--auth-dark);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.otp-heading small {
+    display: block;
+    margin-top: 5px;
+    color: var(--auth-muted);
+    font-size: 11px;
+}
+
+/* OTP INPUT */
+
+#otp {
+    text-align: center;
+    letter-spacing: 7px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* BUTTONS */
+
+.otp-send-btn,
+.otp-verify-btn,
+.create-btn {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.otp-send-btn {
+    margin: 12px 0;
+    color: var(--auth-primary);
+    background: #eae1fc;
+    border: 1px solid #ded0f8;
+}
+
+.otp-send-btn:hover {
+    background: #ded0f8;
+    transform: translateY(-2px);
+}
+
+.otp-verify-btn {
+    margin: 12px 0;
+    color: #ffffff;
+    background: var(--auth-dark);
+}
+
+.otp-verify-btn:hover {
+    background: #493276;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px #24183f25;
+}
+
+/* OTP MESSAGE */
+
+#otpMessage {
+    margin: 10px 0;
+    color: var(--auth-primary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* EXTRA FIELDS */
+
+.extra-fields {
+    margin-top: 20px;
+    padding: 20px;
+    background: #faf8ff;
+    border: 1px solid var(--auth-border);
+    border-radius: 16px;
+}
+
+.extra-fields[hidden] {
+    display: none !important;
+}
+
+/* OPTIONAL TEXT */
+
+.optional {
+    color: #a09aaa;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* CREATE ACCOUNT BUTTON */
+
+.create-btn {
+    margin-top: 27px;
+    min-height: 55px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #7652c8, #50318f);
+    box-shadow: 0 9px 22px rgba(118, 82, 200, 0.22);
+    letter-spacing: 0.3px;
+}
+
+.create-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(118, 82, 200, 0.30);
+}
+
+.create-btn:active {
+    transform: scale(0.98);
+}
+
+/* ACCESSIBILITY */
+
+.account-card:focus-within {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: 3px;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline-offset: 3px;
+}
+
+/* ANIMATIONS */
+
+@keyframes registerFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.register-box {
+    animation: registerFade 0.55s ease both;
+}
+
+/* TABLET */
+
+@media (max-width: 650px) {
+    .register-box {
+        margin: 30px auto;
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .account-card {
+        min-height: 130px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 420px) {
+    .register-box {
+        width: calc(100% - 22px);
+        margin: 20px auto;
+        padding: 20px 14px;
+    }
+
+    .account-cards {
+        gap: 7px;
+    }
+
+    .account-card {
+        min-height: 115px;
+        padding: 12px 5px;
+        gap: 8px;
+    }
+
+    .account-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .account-card strong {
+        font-size: 11px;
+    }
+
+    .account-card small {
+        font-size: 9px;
+    }
+
+    .otp-card {
+        padding: 17px;
+    }
+
+    .mobile-row {
+        gap: 7px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .register-box,
+    .account-card,
+    .create-btn {
+        animation: none;
+        transition: none;
+    }
+}

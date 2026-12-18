@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | StayFinder</title>
+
+    <meta name="description" content="Login to your StayFinder account.">
+
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f6fc;
+            color: #28213b;
+        }
+
+        .auth-navbar {
+            height: 76px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border-bottom: 1px solid #eee9f5;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #6542ad;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #28213b;
+        }
+
+        .nav-link {
+            color: #6542ad;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-layout {
+            width: min(1100px, 94%);
+            margin: 55px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .auth-intro {
+            min-height: 540px;
+            padding: 45px 38px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+            color: white;
+            background: linear-gradient(145deg, #281a49, #6947b2 75%, #9475d6);
+            box-shadow: 0 20px 50px #35205c25;
+        }
+
+        .intro-tag {
+            display: inline-block;
+            padding: 9px 14px;
+            border: 1px solid #ffffff35;
+            border-radius: 30px;
+            background: #ffffff12;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .auth-intro h1 {
+            margin-top: 75px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(35px, 4vw, 49px);
+            line-height: 1.2;
+        }
+
+        .auth-intro h1 span {
+            color: #d6c1ff;
+        }
+
+        .auth-intro p {
+            color: #e1d8f2;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .intro-features {
+            margin-top: 38px;
+            display: grid;
+            gap: 18px;
+            color: #f1ebff;
+            font-size: 13px;
+        }
+
+        .intro-decoration {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -90px;
+            bottom: -100px;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            box-shadow: 0 0 0 30px #ffffff08,
+                        0 0 0 60px #ffffff06;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 470px;
+            margin: auto;
+            padding: 35px;
+            background: #fff;
+            border: 1px solid #eee9f6;
+            border-radius: 23px;
+            box-shadow: 0 18px 55px #301f520e;
+        }
+
+        .login-heading span {
+            color: #7652c8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .login-heading h2 {
+            margin: 12px 0 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+        }
+
+        .login-heading p {
+            color: #89839b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .login-group {
+            margin-top: 22px;
+        }
+
+        .login-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .login-group input {
+            width: 100%;
+            height: 51px;
+            padding: 0 14px;
+            background: #fbfaff;
+            border: 1.5px solid #e9e3f3;
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .25s;
+        }
+
+        .login-group input:focus {
+            border-color: #7652c8;
+            box-shadow: 0 0 0 4px #7652c815;
+            background: #fff;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #7652c8;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 19px 0 24px;
+            font-size: 11px;
+        }
+
+        .remember-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #77718d;
+        }
+
+        .remember-label input {
+            accent-color: #7652c8;
+        }
+
+        .forgot-link {
+            color: #7652c8;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-submit {
+            width: 100%;
+            height: 53px;
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            background: linear-gradient(110deg, #7652c8, #50318f);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 9px 22px #7652c838;
+            transition: .3s;
+        }
+
+        .login-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 28px #7652c84d;
+        }
+
+        .login-submit:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-message {
+            margin-top: 15px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #7652c8;
+        }
+
+        .signup-note {
+            margin-top: 24px;
+            text-align: center;
+            color: #89839b;
+            font-size: 12px;
+        }
+
+        .signup-note a {
+            color: #7652c8;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        @media(max-width: 800px) {
+            .auth-layout {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+                margin: 25px auto;
+            }
+
+            .auth-intro {
+                min-height: auto;
+                padding: 30px;
+            }
+
+            .auth-intro h1 {
+                margin-top: 35px;
+                font-size: 37px;
+            }
+
+            .intro-features {
+                margin-top: 22px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .auth-navbar {
+                height: 65px;
+                padding: 0 18px;
+            }
+
+            .brand {
+                font-size: 23px;
+            }
+
+            .auth-layout {
+                width: 100%;
+                margin: 15px auto;
+                gap: 15px;
+            }
+
+            .auth-intro {
+                margin: 0 12px;
+                padding: 24px;
+                border-radius: 19px;
+            }
+
+            .auth-intro h1 {
+                font-size: 32px;
+            }
+
+            .login-box {
+                padding: 25px 18px;
+                border-radius: 18px;
+            }
+
+            .login-heading h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="auth-navbar">
+
+        <a href="index.html" class="brand">
+            Stay<span>Finder.</span>
+        </a>
+
+        <a href="index.html" class="nav-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+    <main class="auth-layout">
+
+        <!-- BRANDING -->
+
+        <section class="auth-intro">
+
+            <span class="intro-tag">
+                ✦ WELCOME BACK
+            </span>
+
+            <h1>
+                Your Space.
+                <span>Your Community.</span>
+            </h1>
+
+            <p>
+                Welcome back to StayFinder.
+                Continue your journey and manage everything
+                from one simple platform.
+            </p>
+
+            <div class="intro-features">
+
+                <div>✓ Your account, all in one place</div>
+                <div>✓ Find and manage accommodation</div>
+                <div>✓ Connect with your community</div>
+                <div>✓ Simple, secure access</div>
+
+            </div>
+
+            <div class="intro-decoration"></div>
+
+        </section>
+
+        <!-- LOGIN FORM -->
+
+        <section class="login-box">
+
+            <div class="login-heading">
+
+                <span>ACCOUNT ACCESS</span>
+
+                <h2>Welcome Back!</h2>
+
+                <p>
+                    Enter your registered email and password to continue.
+                </p>
+
+            </div>
+
+            <form id="loginForm" novalidate>
+
+                <!-- EMAIL -->
+
+                <div class="login-group">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="login-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- OPTIONS -->
+
+                <div class="login-options">
+
+                    <label class="remember-label">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                            name="rememberMe"
+                        >
+
+                        Remember me
+
+                    </label>
+
+                    <a href="forgot-pass.html" class="forgot-link">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-submit"
+                    id="loginButton"
+                >
+                    Login to StayFinder →
+                </button>
+
+                <p
+                    id="loginMessage"
+                    class="login-message"
+                    aria-live="polite"
+                ></p>
+
+                <div class="signup-note">
+
+                    Don't have an account?
+
+                    <a href="create-account.html">
+                        Create Account
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="login.js"></script>
+
+</body>
+</html>

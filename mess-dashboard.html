@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mess Owner Dashboard | StayFinder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f6fc;
+    color: #29213a;
+}
+
+.navbar {
+    background: white;
+    min-height: 75px;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 20px rgba(40,20,70,0.05);
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #7138b8;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.owner-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.nav-btn {
+    border: 1px solid #e8d9f7;
+    background: white;
+    color: #7138b8;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: #7138b8;
+    color: white;
+}
+
+.main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 6%;
+}
+
+.welcome {
+    margin-bottom: 28px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #81798d;
+}
+
+.hero {
+    background: linear-gradient(120deg,#7138b8,#a34bc5);
+    color: white;
+    padding: 38px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+}
+
+.hero h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+    font-size: 14px;
+    max-width: 550px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 17px;
+    border: 1px solid #eee8f5;
+}
+
+.stat-card small {
+    color: #81798d;
+}
+
+.stat-card h2 {
+    color: #7138b8;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.content-card {
+    background: white;
+    border: 1px solid #eee8f5;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 28px;
+}
+
+.content-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.content-card p {
+    font-size: 13px;
+    color: #81798d;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e5dced;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #7138b8;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.primary-btn {
+    background: linear-gradient(120deg,#7138b8,#a34bc5);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    opacity: .9;
+}
+
+.listing-empty {
+    text-align: center;
+    padding: 40px 15px;
+    border: 1px dashed #d9c9ed;
+    border-radius: 14px;
+}
+
+.listing-empty div {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.listing-empty p {
+    color: #81798d;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+#listingMessage,
+#enquiriesMessage {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* ENQUIRY SECTION */
+
+.enquiry-card {
+    border: 1px solid #eee5f6;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 17px;
+    background: #fff;
+}
+
+.enquiry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.enquiry-top h3 {
+    color: #7138b8;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.enquiry-meta {
+    font-size: 12px;
+    color: #81798d;
+}
+
+.enquiry-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #fff4df;
+    color: #a66b00;
+    white-space: nowrap;
+}
+
+.enquiry-status.responded {
+    background: #e8f8ef;
+    color: #21834b;
+}
+
+.enquiry-message {
+    background: #f8f5fc;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+.enquiry-reply {
+    width: 100%;
+    min-height: 85px;
+    padding: 13px;
+    border: 1px solid #e5dced;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    margin: 10px 0;
+}
+
+.enquiry-reply:focus {
+    border-color: #7138b8;
+}
+
+.owner-reply-box {
+    background: #f0e9fa;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 14px;
+}
+
+.owner-reply-box strong {
+    color: #7138b8;
+    font-size: 13px;
+}
+
+.owner-reply-box p {
+    margin: 7px 0 0;
+    color: #514461;
+    overflow-wrap: anywhere;
+}
+
+.reply-btn {
+    background: #7138b8;
+    color: white;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reply-btn:hover {
+    background: #5c289e;
+}
+
+.reply-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.enquiry-empty {
+    text-align: center;
+    padding: 35px 15px;
+    border: 1px dashed #d9c9ed;
+    border-radius: 14px;
+}
+
+.enquiry-empty .empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.enquiry-empty p {
+    color: #81798d;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #938ba0;
+    font-size: 13px;
+}
+
+@media(max-width:700px) {
+    .navbar {
+        padding: 12px 5%;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .nav-right {
+        gap: 7px;
+    }
+
+    .owner-name {
+        display: none;
+    }
+
+    .nav-btn {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .main {
+        padding: 30px 5%;
+    }
+
+    .hero {
+        padding: 27px 22px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .content-card {
+        padding: 20px;
+    }
+
+    .enquiry-top {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="brand">StayFinder.</div>
+
+    <div class="nav-right">
+        <span class="owner-name" id="ownerName">Mess Owner</span>
+
+        <a href="owner-inbox.html" class="nav-btn">
+            💬 Messages
+        </a>
+
+        <button class="nav-btn" id="profileBtn" type="button">
+            My Profile
+        </button>
+
+        <button class="nav-btn" id="logoutBtn" type="button">
+            Logout
+        </button>
+    </div>
+
+</nav>
+
+<main class="main">
+
+    <section class="welcome">
+        <h1 id="welcomeTitle">Welcome, Mess Owner! 👋</h1>
+        <p>Manage your mess business and connect with students.</p>
+    </section>
+
+    <section class="hero">
+        <h2>Grow Your Mess Business With StayFinder.</h2>
+        <p>
+            Add your mess details, showcase your food services
+            and help students discover your mess near their college.
+        </p>
+    </section>
+
+    <h2 class="section-title">Your Business Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <small>Total Mess Listings</small>
+            <h2 id="totalListings">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <small>Student Enquiries</small>
+            <h2 id="totalEnquiries">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <small>Listing Status</small>
+            <h2 id="listingStatus" style="font-size:19px;">Not Listed</h2>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Add Your Mess</h2>
+
+    <section class="content-card">
+
+        <h3>Mess Information</h3>
+
+        <p>
+            Enter your mess details. Students will be able to
+            discover your services once your listing is published.
+        </p>
+
+        <form id="messListingForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="messName">Mess Name *</label>
+                    <input type="text" id="messName"
+                           placeholder="Enter mess name" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="messType">Food Category *</label>
+                    <select id="messType" required>
+                        <option value="">Select Category</option>
+                        <option value="veg">Pure Veg</option>
+                        <option value="non-veg">Non-Veg</option>
+                        <option value="both">Veg + Non-Veg</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="messCity">City *</label>
+                    <input type="text" id="messCity"
+                           placeholder="Enter city" maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="messArea">Area / Locality *</label>
+                    <input type="text" id="messArea"
+                           placeholder="Enter area" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="monthlyPrice">Monthly Price (₹) *</label>
+                    <input type="number" id="monthlyPrice"
+                           placeholder="Example: 2500" min="1" max="100000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mealPlan">Meal Plan *</label>
+                    <select id="mealPlan" required>
+                        <option value="">Select Meal Plan</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                        <option value="both">Lunch + Dinner</option>
+                        <option value="all">Breakfast + Lunch + Dinner</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="messContact">Contact Number *</label>
+                    <input type="tel" id="messContact"
+                           placeholder="10 digit mobile number"
+                           maxlength="10" pattern="[6-9][0-9]{9}"
+                           inputmode="numeric" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="messAddress">Full Address *</label>
+                    <input type="text" id="messAddress"
+                           placeholder="Enter complete address" maxlength="200" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="messDescription">About Your Mess *</label>
+                    <textarea id="messDescription"
+                              placeholder="Describe your food quality, facilities and services..."
+                              maxlength="1000" required></textarea>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" class="primary-btn" id="addMessBtn">
+                Add Mess Listing
+            </button>
+
+            <p id="listingMessage" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+    <h2 class="section-title">My Mess Listings</h2>
+
+    <section class="content-card">
+
+        <div class="listing-empty" id="emptyListings">
+            <div>🍽️</div>
+            <h3>No Listings Yet</h3>
+            <p>Your mess listings will appear here after you add them.</p>
+        </div>
+
+        <div id="messListings"></div>
+
+    </section>
+
+    <h2 class="section-title">Student Enquiries</h2>
+
+    <section class="content-card">
+
+        <h3>Manage Your Enquiries</h3>
+
+        <p>
+            View messages received from students and reply to their enquiries.
+        </p>
+
+        <div class="enquiry-empty" id="enquiryEmpty">
+            <div class="empty-icon">📩</div>
+            <h3>No Enquiries Yet</h3>
+            <p>Student enquiries for your mess will appear here.</p>
+        </div>
+
+        <div id="enquiriesList"></div>
+
+        <p id="enquiriesMessage" role="status" aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 StayFinder. All rights reserved.
+</footer>
+
+<script type="module" src="mess-dashboard.js"></script>
+
+</body>
+</html>

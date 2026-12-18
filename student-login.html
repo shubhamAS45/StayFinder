@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | StayFinder</title>
+
+    <link rel="icon" href="./images/stayfinder-logo.png.jpeg">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <section class="auth-left">
+            <a href="index.html" class="logo">StayFinder.</a>
+
+            <div class="hero-content">
+                <span>STUDENT COMMUNITY</span>
+                <h1>Find Your Perfect Place to Stay.</h1>
+                <p>
+                    Discover comfortable rooms and mess facilities
+                    near your college. Your perfect stay starts here.
+                </p>
+            </div>
+
+            <div class="left-footer">
+                Made for Students. Made for Better Living.
+            </div>
+        </section>
+
+        <section class="auth-right">
+
+            <a href="index.html" class="back-home">← Back to Home</a>
+
+            <div class="login-box">
+
+                <span class="tag">STUDENT PORTAL</span>
+
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Login to your StayFinder account.</p>
+
+                <form id="studentLoginForm">
+
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <div class="options">
+                        <label class="remember">
+                            <input type="checkbox">
+                            Remember me
+                        </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit">Login to Account →</button>
+
+                </form>
+
+                <p class="signup">
+                    Don't have an account?
+                    <a href="create-account.html">Create Account</a>
+                </p>
+
+                <div class="owner">
+                    Are you a Mess or Room Owner?
+                    <a href="owner-login.html">Owner Login</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById("studentLoginForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Login page ready! Authentication will be connected later.");
+        });
+    </script>
+
+</body>
+</html>

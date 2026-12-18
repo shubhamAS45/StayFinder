@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chat | StayFinder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f2fb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    background: linear-gradient(120deg, #7028d9, #a12bd0);
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.back-btn {
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.12);
+    color: white;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.chat-wrapper {
+    width: 100%;
+    max-width: 900px;
+    height: calc(100vh - 90px);
+    margin: 20px auto;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 35px rgba(65, 35, 110, .10);
+}
+
+.chat-header {
+    padding: 16px 20px;
+    background: white;
+    border-bottom: 1px solid #eeeaf5;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7829d7, #c34bd6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-info h3 {
+    font-size: 16px;
+    color: #29213c;
+}
+
+.user-info p {
+    color: #8b849a;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.listing-tag {
+    font-size: 11px;
+    color: #762bd0;
+    background: #f2eaff;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 18px;
+    background: #f8f6fc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.date-label {
+    align-self: center;
+    background: #eee8f7;
+    color: #776b8b;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 11px 13px 7px;
+    border-radius: 13px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.received {
+    align-self: flex-start;
+    background: white;
+    color: #332b42;
+    border-top-left-radius: 4px;
+    box-shadow: 0 2px 7px rgba(0,0,0,.04);
+}
+
+.sent {
+    align-self: flex-end;
+    background: #e9dcff;
+    color: #382354;
+    border-top-right-radius: 4px;
+}
+
+.message-time {
+    display: block;
+    text-align: right;
+    font-size: 10px;
+    color: #9288a0;
+    margin-top: 5px;
+}
+
+.empty-chat {
+    margin: auto;
+    text-align: center;
+    color: #91889f;
+    max-width: 260px;
+    line-height: 1.7;
+}
+
+.empty-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.message-input-area {
+    padding: 13px 15px;
+    background: white;
+    border-top: 1px solid #eeeaf5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#messageInput {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #e5deef;
+    background: #faf9fc;
+    border-radius: 25px;
+    padding: 13px 17px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#messageInput:focus {
+    border-color: #8b42d5;
+}
+
+#sendBtn {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(135deg, #762bd7, #b33acb);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+#sendBtn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#chatStatus {
+    text-align: center;
+    font-size: 12px;
+    color: #8a8197;
+    padding: 5px;
+}
+
+@media(max-width: 600px) {
+    body {
+        background: white;
+    }
+
+    .navbar {
+        padding: 13px 16px;
+    }
+
+    .chat-wrapper {
+        margin: 0;
+        height: calc(100dvh - 60px);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    .listing-tag {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">StayFinder</div>
+    <button class="back-btn" id="backBtn">← Back</button>
+</nav>
+
+<main class="chat-wrapper">
+
+    <header class="chat-header">
+
+        <div class="avatar" id="chatAvatar">S</div>
+
+        <div class="user-info">
+            <h3 id="chatName">StayFinder Chat</h3>
+            <p id="chatSubtitle">Connecting...</p>
+        </div>
+
+        <div class="listing-tag" id="listingTag">
+            Mess / Room
+        </div>
+
+    </header>
+
+    <section class="messages-area" id="messagesArea">
+
+        <div class="empty-chat" id="emptyChat">
+            <div class="empty-icon">💬</div>
+            <h3>Welcome to StayFinder Chat</h3>
+            <p>Your conversations with Mess and Room owners will appear here.</p>
+        </div>
+
+    </section>
+
+    <div id="chatStatus"></div>
+
+    <form class="message-input-area" id="messageForm">
+
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Type a message..."
+            maxlength="2000"
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit" id="sendBtn" aria-label="Send message">
+            ➤
+        </button>
+
+    </form>
+
+</main>
+
+<script type="module" src="./chat.js"></script>
+
+</body>
+</html>

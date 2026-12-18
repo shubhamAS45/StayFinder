@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | StayFinder</title>
+
+    <meta name="description"
+        content="Join StayFinder to find rooms, manage mess services and list accommodation.">
+
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: #28213b;
+            background: #f8f6fc;
+        }
+
+        .auth-navbar {
+            height: 76px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border-bottom: 1px solid #eee9f5;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #6542ad;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #28213b;
+        }
+
+        .nav-link {
+            color: #6542ad;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-layout {
+            width: min(1150px, 94%);
+            margin: 45px auto;
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .auth-intro {
+            position: sticky;
+            top: 30px;
+            min-height: 570px;
+            padding: 48px 36px;
+            overflow: hidden;
+            border-radius: 25px;
+            color: white;
+            background: linear-gradient(145deg, #281a49, #6947b2 75%, #9475d6);
+            box-shadow: 0 20px 50px #35205c25;
+        }
+
+        .intro-tag {
+            display: inline-block;
+            padding: 9px 14px;
+            border: 1px solid #ffffff35;
+            border-radius: 30px;
+            background: #ffffff12;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .auth-intro h1 {
+            margin-top: 75px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(35px, 4vw, 51px);
+            line-height: 1.2;
+        }
+
+        .auth-intro h1 span {
+            color: #d6c1ff;
+        }
+
+        .auth-intro p {
+            color: #e1d8f2;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .intro-features {
+            margin-top: 38px;
+            display: grid;
+            gap: 17px;
+            font-size: 13px;
+            color: #f1ebff;
+        }
+
+        .intro-decoration {
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: -90px;
+            bottom: -100px;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            box-shadow: 0 0 0 30px #ffffff08,
+                        0 0 0 60px #ffffff06;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 34px;
+        }
+
+        .form-heading {
+            margin-bottom: 25px;
+        }
+
+        .form-heading span {
+            color: #7652c8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .form-heading h2 {
+            margin: 10px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #28213b;
+        }
+
+        .form-heading p {
+            color: #89839b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #39304d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group input {
+            width: 100%;
+        }
+
+        .email-verification-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 17px;
+            margin-bottom: 23px;
+            border: 1px solid #e8ddff;
+            border-radius: 15px;
+            background: #f5f0ff;
+        }
+
+        .email-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #e8dcff;
+            font-size: 21px;
+        }
+
+        .email-verification-card strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #4f348e;
+            font-size: 13px;
+        }
+
+        .email-verification-card p {
+            margin: 0;
+            color: #817497;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .form-divider {
+            height: 1px;
+            margin: 25px 0;
+            background: #eee9f5;
+        }
+
+        .login-note {
+            margin-top: 22px;
+            text-align: center;
+            color: #89839b;
+            font-size: 12px;
+        }
+
+        .login-note a {
+            color: #7652c8;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .required-star {
+            color: #d44d65;
+        }
+
+        @media (max-width: 850px) {
+            .auth-layout {
+                grid-template-columns: 1fr;
+                max-width: 620px;
+                margin-top: 25px;
+            }
+
+            .auth-intro {
+                position: relative;
+                top: 0;
+                min-height: auto;
+                padding: 30px;
+            }
+
+            .auth-intro h1 {
+                margin-top: 35px;
+                font-size: 37px;
+            }
+
+            .intro-features {
+                margin-top: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-navbar {
+                height: 65px;
+                padding: 0 18px;
+            }
+
+            .brand {
+                font-size: 23px;
+            }
+
+            .auth-layout {
+                width: 100%;
+                margin: 15px auto;
+                gap: 15px;
+            }
+
+            .auth-intro {
+                margin: 0 12px;
+                padding: 25px;
+                border-radius: 19px;
+            }
+
+            .auth-intro h1 {
+                font-size: 32px;
+                margin-top: 28px;
+            }
+
+            .register-box {
+                padding: 24px 16px;
+            }
+
+            .form-heading h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="auth-navbar">
+
+        <a href="index.html" class="brand">
+            Stay<span>Finder.</span>
+        </a>
+
+        <a href="index.html" class="nav-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="auth-intro">
+
+            <span class="intro-tag">
+                ✦ WELCOME TO STAYFINDER
+            </span>
+
+            <h1>
+                Your New Journey
+                <span>Starts Here.</span>
+            </h1>
+
+            <p>
+                Find your perfect stay, connect with students
+                and grow your accommodation business.
+                Everything you need, in one place.
+            </p>
+
+            <div class="intro-features">
+                <div>✓ Find comfortable rooms and mess services</div>
+                <div>✓ Connect with trusted accommodation providers</div>
+                <div>✓ Manage your listings with ease</div>
+                <div>✓ One community. Endless possibilities.</div>
+            </div>
+
+            <div class="intro-decoration"></div>
+
+        </section>
+
+        <section class="register-box">
+
+            <div class="form-heading">
+
+                <span>CREATE YOUR ACCOUNT</span>
+
+                <h2>Join StayFinder!</h2>
+
+                <p>
+                    Choose your account type and get started
+                    with your StayFinder journey.
+                </p>
+
+            </div>
+
+            <form id="registerForm" novalidate>
+
+                <!-- ACCOUNT TYPE -->
+
+                <label class="section-label">
+                    I WANT TO REGISTER AS
+                </label>
+
+                <div class="account-cards">
+
+                    <label class="account-card">
+                        <input type="radio" name="accountType"
+                            id="accountTypeStudent" value="student" required>
+
+                        <span class="account-icon">🎓</span>
+                        <strong>Student</strong>
+                        <small>Find rooms & mess</small>
+                    </label>
+
+                    <label class="account-card">
+                        <input type="radio" name="accountType"
+                            id="accountTypeMess" value="mess">
+
+                        <span class="account-icon">🍽️</span>
+                        <strong>Mess Owner</strong>
+                        <small>Manage your mess</small>
+                    </label>
+
+                    <label class="account-card">
+                        <input type="radio" name="accountType"
+                            id="accountTypeRoom" value="room">
+
+                        <span class="account-icon">🏠</span>
+                        <strong>Room Owner</strong>
+                        <small>List your rooms</small>
+                    </label>
+
+                </div>
+
+                <!-- PERSONAL DETAILS -->
+
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Full Name <span class="required-star">*</span>
+                    </label>
+
+                    <input type="text" id="fullName" name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name" required>
+
+                </div>
+
+                <!-- MOBILE NUMBER (OPTIONAL) -->
+
+                <div class="form-group">
+
+                    <label for="mobile">
+                        Mobile Number <span class="optional">(Optional)</span>
+                    </label>
+
+                    <div class="mobile-row">
+
+                        <span class="country-code">+91</span>
+
+                        <input type="tel" id="mobile" name="mobile"
+                            placeholder="10-digit mobile number"
+                            maxlength="10" inputmode="numeric"
+                            autocomplete="tel-national">
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address <span class="required-star">*</span>
+                    </label>
+
+                    <input type="email" id="email" name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email" required>
+
+                </div>
+
+                <!-- EMAIL VERIFICATION NOTICE -->
+
+                <div class="email-verification-card">
+
+                    <div class="email-icon">✉️</div>
+
+                    <div>
+                        <strong>Email Verification Required</strong>
+
+                        <p>
+                            We'll send a verification link to your email.
+                            Please verify your email address before logging
+                            in to your StayFinder account.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <!-- STUDENT DETAILS -->
+
+                <div class="extra-fields" id="studentFields" hidden>
+
+                    <label class="section-label">
+                        STUDENT DETAILS
+                    </label>
+
+                    <div class="form-group">
+
+                        <label for="college">College Name</label>
+
+                        <input type="text" id="college" name="college"
+                            placeholder="Enter your college name">
+
+                    </div>
+
+                </div>
+
+                <!-- OWNER DETAILS -->
+
+                <div class="extra-fields" id="ownerFields" hidden>
+
+                    <label class="section-label">
+                        BUSINESS DETAILS
+                    </label>
+
+                    <div class="form-group">
+
+                        <label for="businessName">
+                            Mess / Property Name
+                        </label>
+
+                        <input type="text" id="businessName"
+                            name="businessName"
+                            placeholder="Enter your business or property name">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="city">City</label>
+
+                        <input type="text" id="city" name="city"
+                            placeholder="Enter your city"
+                            autocomplete="address-level2">
+
+                    </div>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="newPassword">
+                        Create Password
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <input type="password" id="newPassword"
+                        name="newPassword"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        autocomplete="new-password" required>
+
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                        <span class="required-star">*</span>
+                    </label>
+
+                    <input type="password" id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Re-enter your password"
+                        minlength="8"
+                        autocomplete="new-password" required>
+
+                </div>
+
+                <!-- MESSAGE -->
+
+                <p id="registerMessage" aria-live="polite"></p>
+
+                <!-- CREATE ACCOUNT -->
+
+                <button type="submit" class="create-btn">
+                    Create My Account →
+                </button>
+
+                <div class="login-note">
+
+                    Already have an account?
+
+                    <a href="login.html">Login Here</a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="register.js"></script>
+
+</body>
+</html>
