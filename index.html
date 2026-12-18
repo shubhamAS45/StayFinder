@@ -3,41 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="description" content="StayFinder helps students find rooms, hostels and mess facilities near their college.">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="index, follow">
+
   <meta property="og:title" content="StayFinder | Find Your Perfect Stay">
-<meta property="og:description" content="Find comfortable rooms, hostels and affordable mess facilities near your college.">
-<meta property="og:type" content="website">
+  <meta property="og:description" content="Find comfortable rooms, hostels and affordable mess facilities near your college.">
+  <meta property="og:type" content="website">
+
   <title>StayFinder | Find Your Perfect Stay</title>
- <link rel="shortcut icon" href="./images/stayfinder-logo.png.png" type="image/png">
-<link rel="icon" type="image/png" href="/images/stayfinder-logo.png.png?v=3">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+
+  <link rel="shortcut icon" href="./images/stayfinder-logo.png.png" type="image/png">
+  <link rel="icon" type="image/png" href="./images/stayfinder-logo.png.png?v=3">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+
+  <style>
+    .auth-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .auth-nav a {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .login-link {
+      border: 1px solid #7654e8;
+      color: #7654e8;
+    }
+
+    .signup-link {
+      background: #7654e8;
+      color: white;
+    }
+
+    .auth-nav a:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .hero-actions a {
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-primary {
+      background: #7654e8;
+      color: white;
+    }
+
+    .hero-secondary {
+      border: 1px solid #7654e8;
+      color: #7654e8;
+    }
+
+    .category-card {
+      text-decoration: none;
+    }
+
+    .listing-card .details-btn {
+      cursor: pointer;
+    }
+
+    @media(max-width: 850px) {
+      .navbar {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .navbar nav {
+        order: 3;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .auth-nav {
+        margin-left: auto;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .auth-nav a {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .hero-actions a {
+        flex: 1;
+        padding: 12px 14px;
+      }
+    }
+  </style>
 </head>
 
 <body data-theme="botanical">
 
   <!-- NAVBAR -->
   <header class="navbar">
-    <a href="#" class="logo">Stay<span>Finder</span></a>
+
+    <a href="./index.html" class="logo">
+      Stay<span>Finder</span>
+    </a>
 
     <nav>
       <a href="#home">Home</a>
-      <a href="#rooms">Rooms</a>
-      <a href="#mess">Mess</a>
+      <a href="./find-room.html">Rooms</a>
+      <a href="./find-mess.html">Mess</a>
       <a href="#about">About</a>
     </nav>
 
-    <span class="college-tag">GPA · COMPUTER ENGINEERING</span>
+    <div class="auth-nav">
+      <a href="./login.html" class="login-link">Login</a>
+      <a href="./create-account.html" class="signup-link">Sign Up</a>
+    </div>
+
   </header>
+
 
   <!-- HERO -->
   <section class="hero" id="home">
+
     <div class="hero-content">
+
       <span class="eyebrow">YOUR STUDENT LIVING PARTNER</span>
 
-      <h1>Find Your Place.<br>
+      <h1>
+        Find Your Place.<br>
         <span>Feel At Home.</span>
       </h1>
 
@@ -46,7 +160,18 @@
         near your college. Find a place that feels like home.
       </p>
 
+      <div class="hero-actions">
+        <a href="./find-room.html" class="hero-primary">
+          Find a Room →
+        </a>
+
+        <a href="./find-mess.html" class="hero-secondary">
+          Find a Mess →
+        </a>
+      </div>
+
       <div class="search-box">
+
         <input
           type="search"
           id="searchInput"
@@ -70,22 +195,28 @@
         </select>
 
         <button id="searchBtn" type="button">Search</button>
+
       </div>
 
       <div class="hero-stats">
+
         <div>
           <strong>Rooms</strong>
           <small>Comfortable stays</small>
         </div>
+
         <div>
           <strong>Mess</strong>
           <small>Homely food</small>
         </div>
+
         <div>
           <strong>Students</strong>
           <small>Made for you</small>
         </div>
+
       </div>
+
     </div>
 
     <div class="hero-decoration" aria-hidden="true">
@@ -93,20 +224,27 @@
       <div class="hero-circle circle-two"></div>
       <div class="hero-leaf">✦</div>
     </div>
+
   </section>
+
 
   <!-- THEME SELECTOR -->
   <section class="theme-panel" aria-label="Choose website colour theme">
+
     <div class="theme-panel-heading">
+
       <div>
         <span class="theme-label">MAKE IT YOUR STYLE</span>
         <h2>Choose Your Theme</h2>
         <p>Change the look of StayFinder anytime.</p>
       </div>
+
       <span class="theme-icon">🎨</span>
+
     </div>
 
     <div class="theme-options">
+
       <button class="theme-option active"
         data-theme="botanical" type="button">
         <span class="theme-preview botanical-preview"></span>
@@ -130,11 +268,15 @@
         <span class="theme-preview lavender-preview"></span>
         <span>Lavender</span>
       </button>
+
     </div>
+
   </section>
+
 
   <!-- CATEGORIES -->
   <section class="categories" id="categories">
+
     <div class="section-heading">
       <span class="eyebrow">EXPLORE STAYFINDER</span>
       <h2>What Are You Looking For?</h2>
@@ -142,31 +284,36 @@
     </div>
 
     <div class="category-grid">
-      <a href="#rooms" class="category-card">
+
+      <a href="./find-room.html" class="category-card">
         <div class="category-icon">⌂</div>
         <h3>Rooms</h3>
         <p>Find a comfortable room for your stay.</p>
         <span class="card-link">Explore Rooms →</span>
       </a>
 
-      <a href="#mess" class="category-card">
+      <a href="./find-mess.html" class="category-card">
         <div class="category-icon">♨</div>
         <h3>Mess</h3>
         <p>Discover affordable and homely food.</p>
         <span class="card-link">Explore Mess →</span>
       </a>
 
-      <a href="#rooms" class="category-card">
+      <a href="./find-room.html" class="category-card">
         <div class="category-icon">⌂</div>
         <h3>Hostels</h3>
         <p>Explore student-friendly hostel options.</p>
         <span class="card-link">Explore Hostels →</span>
       </a>
+
     </div>
+
   </section>
+
 
   <!-- ROOM AND HOSTEL LISTINGS -->
   <section class="listings" id="rooms">
+
     <div class="section-heading">
       <span class="eyebrow">YOUR NEXT STAY</span>
       <h2>Rooms & Hostels</h2>
@@ -175,7 +322,6 @@
 
     <div class="listing-grid" id="roomListings">
 
-      <!-- ROOM 1 -->
       <article class="listing-card"
         data-type="room"
         data-price="3500"
@@ -189,7 +335,9 @@
         >
 
         <div class="listing-info">
+
           <span class="listing-type">ROOM</span>
+
           <div class="listing-meta">
             <span class="rating">⭐ 4.5 <small>/ 5</small></span>
             <span class="availability">● Available</span>
@@ -205,10 +353,11 @@
           </div>
 
           <button class="details-btn" type="button">View Details</button>
+
         </div>
       </article>
 
-      <!-- HOSTEL -->
+
       <article class="listing-card"
         data-type="hostel"
         data-price="2500"
@@ -222,7 +371,9 @@
         >
 
         <div class="listing-info">
+
           <span class="listing-type">HOSTEL</span>
+
           <div class="listing-meta">
             <span class="rating">⭐ 4.4 <small>/ 5</small></span>
             <span class="availability">● Available</span>
@@ -238,10 +389,11 @@
           </div>
 
           <button class="details-btn" type="button">View Details</button>
+
         </div>
       </article>
 
-      <!-- SHARED ROOM -->
+
       <article class="listing-card"
         data-type="room"
         data-price="2000"
@@ -255,7 +407,9 @@
         >
 
         <div class="listing-info">
+
           <span class="listing-type">SHARED ROOM</span>
+
           <div class="listing-meta">
             <span class="rating">⭐ 4.2 <small>/ 5</small></span>
             <span class="availability">● Available</span>
@@ -271,14 +425,25 @@
           </div>
 
           <button class="details-btn" type="button">View Details</button>
+
         </div>
       </article>
 
     </div>
+
+    <div style="text-align:center;margin-top:25px;">
+      <a href="./find-room.html" class="signup-link"
+        style="display:inline-block;text-decoration:none;padding:13px 24px;border-radius:10px;">
+        Explore All Rooms →
+      </a>
+    </div>
+
   </section>
+
 
   <!-- MESS LISTINGS -->
   <section class="listings mess-section" id="mess">
+
     <div class="section-heading">
       <span class="eyebrow">GOOD FOOD, GOOD MOOD</span>
       <h2>Find Your Mess</h2>
@@ -287,7 +452,6 @@
 
     <div class="listing-grid" id="messListings">
 
-      <!-- VEG MESS -->
       <article class="listing-card"
         data-type="mess"
         data-price="2000"
@@ -301,7 +465,9 @@
         >
 
         <div class="listing-info">
+
           <span class="listing-type">VEG MESS</span>
+
           <div class="listing-meta">
             <span class="rating">⭐ 4.6 <small>/ 5</small></span>
             <span class="availability">● Available</span>
@@ -317,10 +483,11 @@
           </div>
 
           <button class="details-btn" type="button">View Details</button>
+
         </div>
       </article>
 
-      <!-- HOME FOOD -->
+
       <article class="listing-card"
         data-type="mess"
         data-price="2500"
@@ -334,7 +501,9 @@
         >
 
         <div class="listing-info">
+
           <span class="listing-type">HOME FOOD</span>
+
           <div class="listing-meta">
             <span class="rating">⭐ 4.3 <small>/ 5</small></span>
             <span class="availability">● Available</span>
@@ -350,10 +519,11 @@
           </div>
 
           <button class="details-btn" type="button">View Details</button>
+
         </div>
       </article>
 
-      <!-- STUDENT MEAL -->
+
       <article class="listing-card"
         data-type="mess"
         data-price="1800"
@@ -367,7 +537,9 @@
         >
 
         <div class="listing-info">
+
           <span class="listing-type">STUDENT MEAL</span>
+
           <div class="listing-meta">
             <span class="rating">⭐ 4.5 <small>/ 5</small></span>
             <span class="availability">● Available</span>
@@ -383,22 +555,37 @@
           </div>
 
           <button class="details-btn" type="button">View Details</button>
+
         </div>
       </article>
 
     </div>
+
+    <div style="text-align:center;margin-top:25px;">
+      <a href="./find-mess.html" class="signup-link"
+        style="display:inline-block;text-decoration:none;padding:13px 24px;border-radius:10px;">
+        Explore All Mess Options →
+      </a>
+    </div>
+
   </section>
+
 
   <!-- NO RESULTS -->
   <p id="noResults" class="no-results" hidden>
     No matching listings found. Try another search.
   </p>
 
+
   <!-- ABOUT -->
   <section class="about-section" id="about">
+
     <div class="about-content">
+
       <span class="eyebrow">ABOUT THIS PROJECT</span>
+
       <h2>Built for Student Living.</h2>
+
       <p>
         StayFinder is a student project designed to make it easier
         to discover rooms, hostels and mess facilities in one place.
@@ -409,35 +596,55 @@
         <span>Department of Computer Engineering</span>
         <span>Student Project – StayFinder</span>
       </div>
+
     </div>
+
   </section>
 
+
   <!-- DETAILS MODAL -->
-  <div class="modal" id="propertyModal" role="dialog"
-    aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="propertyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle">
 
     <div class="modal-content">
+
       <button class="close-btn" id="closeModal"
         type="button" aria-label="Close">&times;</button>
 
       <img id="modalImage" src="" alt="Property image">
 
       <div class="modal-info">
+
         <span class="listing-type" id="modalType"></span>
+
         <h2 id="modalTitle">Property Name</h2>
+
         <p id="modalLocation"></p>
+
         <h3 id="modalPrice"></h3>
+
         <p id="modalDescription"></p>
+
         <button class="contact-btn" id="contactOwner" type="button">
           Contact Owner
         </button>
+
       </div>
+
     </div>
+
   </div>
+
 
   <!-- FOOTER -->
   <footer>
-    <a href="#" class="logo">Stay<span>Finder</span></a>
+
+    <a href="./index.html" class="logo">
+      Stay<span>Finder</span>
+    </a>
+
     <p>Find your place. Feel at home.</p>
 
     <div class="footer-college">
@@ -445,9 +652,17 @@
       Computer Engineering Department
     </div>
 
+    <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:15px 0;">
+      <a href="./login.html">Login</a>
+      <a href="./create-account.html">Create Account</a>
+      <a href="./find-room.html">Find Room</a>
+      <a href="./find-mess.html">Find Mess</a>
+    </div>
+
     <p class="copyright">
       © 2026 StayFinder. Student Project.
     </p>
+
   </footer>
 
 </body>
