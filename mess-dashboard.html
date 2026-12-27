@@ -425,7 +425,13 @@ footer {
         flex-direction: column;
     }
 }
+
+/* A4 PHOTO UPLOAD VISIBILITY FIX */
+input[type="file"] { display:block !important; width:100%; min-height:52px; padding:12px; margin-top:8px; border:2px dashed #9b83d2; border-radius:12px; background:#faf8ff; color:#30264a; cursor:pointer; }
+input[type="file"]::file-selector-button { border:0; border-radius:8px; padding:9px 13px; margin-right:12px; background:#7546d8; color:#fff; font-weight:700; cursor:pointer; }
+.file-help { display:block; margin-top:7px; color:#746b85; font-size:12px; line-height:1.5; }
 </style>
+<link rel="stylesheet" href="./stayfinder-theme.css">
 </head>
 
 <body>
@@ -441,6 +447,7 @@ footer {
             💬 Messages
         </a>
 
+        <a class="nav-btn" href="profile-edit.html">Edit Profile</a>
         <button class="nav-btn" id="profileBtn" type="button">
             My Profile
         </button>
@@ -488,7 +495,7 @@ footer {
 
     </section>
 
-    <h2 class="section-title">Add Your Mess</h2>
+    <h2 class="section-title" id="add-mess">Add Your Mess</h2>
 
     <section class="content-card">
 
@@ -563,6 +570,12 @@ footer {
                 </div>
 
                 <div class="form-group full-width">
+                    <label for="messPhotos">Tiffin / Food Photos * (minimum 3)</label>
+                    <input type="file" id="messPhotos" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
+                    <small>Upload at least 3 JPG, PNG or WEBP food photos (max 5 MB each).</small>
+                </div>
+
+                <div class="form-group full-width">
                     <label for="messDescription">About Your Mess *</label>
                     <textarea id="messDescription"
                               placeholder="Describe your food quality, facilities and services..."
@@ -583,7 +596,7 @@ footer {
 
     </section>
 
-    <h2 class="section-title">My Mess Listings</h2>
+    <h2 class="section-title" id="my-listings">My Mess Listings</h2>
 
     <section class="content-card">
 

@@ -1,6 +1,7 @@
 "use strict";
 
 import { auth, db } from "./firebase.js";
+import { logActivity } from "./activity-log.js";
 
 import {
     onAuthStateChanged,
@@ -257,11 +258,12 @@ messageForm.addEventListener("submit", async (event) => {
         );
 
         // SAVE MESSAGE
-        await addDoc(messagesRef, {
+        const sentMessage = await addDoc(messagesRef, {
             senderId: currentUser.uid,
             text: text,
             createdAt: serverTimestamp()
         });
+        await logActivity("send_chat_message", "conversations", conversationId, `Message ${sentMessage.id} sent`);
 
         // UPDATE LAST MESSAGE
         await updateDoc(conversationRef, {

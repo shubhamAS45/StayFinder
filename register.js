@@ -76,16 +76,13 @@ function updateAccountFields() {
 
     studentFields.hidden = type !== "student";
 
-    ownerFields.hidden =
-        type !== "mess" && type !== "room";
+    ownerFields.hidden = type !== "owner";
 
     college.required = type === "student";
 
-    businessName.required =
-        type === "mess" || type === "room";
+    businessName.required = type === "owner";
 
-    city.required =
-        type === "mess" || type === "room";
+    city.required = type === "owner";
 
 }
 
@@ -245,12 +242,12 @@ registerForm.addEventListener("submit", async (event) => {
                 : "",
 
         businessName:
-            accountType === "mess" || accountType === "room"
+            accountType === "owner"
                 ? businessName.value.trim()
                 : "",
 
         city:
-            accountType === "mess" || accountType === "room"
+            accountType === "owner"
                 ? city.value.trim()
                 : "",
 

@@ -1,0 +1,10 @@
+/* StayFinder A3 — shared visual system */
+:root{--sf-blue:#1769e0;--sf-blue-dark:#1557b5;--sf-ink:#17243b;--sf-muted:#65738a;--sf-line:#e4ebf5;--sf-bg:#f5f8fc;--sf-white:#fff;--sf-shadow:0 16px 45px rgba(30,55,90,.09);--primary:#1769e0;--secondary:#4d8bea;--accent:#8bb7ff;--heading:#17243b;--body-text:#65738a;--page-bg:#f5f8fc;--surface:#fff;--surface-2:#edf4ff;--nav-bg:#173c72;--card-border:#e4ebf5}
+html{scroll-behavior:smooth}body{font-family:'DM Sans','Segoe UI',sans-serif;color:var(--sf-ink)}
+button,.btn,[type=submit],.primary-btn{background:var(--sf-blue)!important;color:#fff!important;border-color:var(--sf-blue)!important}
+button:hover,.btn:hover,[type=submit]:hover,.primary-btn:hover{background:var(--sf-blue-dark)!important}
+a{--link-color:var(--sf-blue)}
+input:focus,select:focus,textarea:focus{border-color:#78aaf4!important;box-shadow:0 0 0 3px #1769e018!important;outline:none}
+/* Shared neutral surfaces and consistent headings */
+.profile-card,.wrap,.auth-right,.login-box,.dashboard-card,.dash-card,.listing-card,.room-card,.mess-card,.modal-content,.form-card{border-color:var(--sf-line)}
+@media(max-width:600px){body{background-color:var(--sf-bg)}}

@@ -1,0 +1,24 @@
+STAYFINDER A4 - CLOUDINARY PHOTO UPLOAD UPDATE
+
+Photo uploads now use Cloudinary unsigned uploads instead of Firebase Storage.
+Cloud name: hltoycj1
+Upload preset: stayfinder_upload
+
+Required Cloudinary preset:
+- Signing mode: Unsigned
+- Delivery type: Upload
+- Allowed formats: jpg,jpeg,png,webp
+
+Client-side checks:
+- JPG/JPEG, PNG and WEBP only
+- Maximum 5 MB per image
+- Room listing: minimum 3 room photos + 1 bathroom photo
+- Mess listing: minimum 3 food photos
+- Shop listing: minimum 2 shop photos
+
+Important:
+- Never add a Cloudinary API Secret to frontend code.
+- Unsigned upload presets are public endpoints. They can be abused by outsiders; keep the preset narrowly configured and monitor Cloudinary usage.
+- Client-side size/type checks can be bypassed. Strong abuse prevention requires a trusted server-side upload flow.
+- Firebase Auth and Firestore remain in use. Firebase Storage is no longer initialized by this project.
+- Existing Firebase Storage rules can remain published; they are simply unused by these upload forms.

@@ -318,7 +318,11 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+.sf-owner-profile-card{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:13px 15px;border:1px solid #e9def5;border-radius:14px;background:linear-gradient(120deg,#fbf8ff,#f5effd);text-decoration:none;color:#30243f;transition:transform .2s ease,box-shadow .2s ease}.sf-owner-profile-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #28144612}.sf-owner-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7138b8,#a34bc5);color:#fff;font-weight:800}.sf-owner-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.sf-owner-copy strong{font-size:14px;overflow-wrap:anywhere}.sf-owner-copy small{font-size:12px;color:#786a89}.sf-owner-arrow{margin-left:auto;color:#7138b8;font-weight:800}
+.sf-photo-gallery{display:flex;gap:9px;overflow-x:auto;padding:8px 0;margin:6px 0}.sf-photo-gallery img{width:145px;height:105px;object-fit:cover;border-radius:12px;flex:0 0 auto;cursor:zoom-in}.sf-photo-gallery small{align-self:center;color:#756b89;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="./stayfinder-theme.css">
 </head>
 
 <body>
@@ -599,6 +603,12 @@ function displayMess(listings) {
         const card = document.createElement("article");
         card.className = "mess-card";
 
+        const messGallery = document.createElement("div");
+        messGallery.className = "sf-photo-gallery";
+        const messImageUrls = Array.isArray(mess.photos) ? mess.photos.filter(Boolean) : [];
+        messImageUrls.forEach((url, index) => { const image = document.createElement("img"); image.src = url; image.alt = `Mess food photo ${index + 1}`; image.loading = "lazy"; image.addEventListener("click", () => window.open(url, "_blank", "noopener")); messGallery.appendChild(image); });
+        if (messImageUrls.length) { const label = document.createElement("small"); label.textContent = "Food photos · tap to view full size"; messGallery.appendChild(label); card.appendChild(messGallery); }
+
         addText(card, "h3", "", mess.messName || "Mess");
 
         addText(
@@ -614,9 +624,28 @@ function displayMess(listings) {
         addText(info, "p", "", `📍 ${mess.area || ""}, ${mess.city || ""}`);
         addText(info, "p", "", `🍽️ Meal Plan: ${mess.mealPlan || "Not specified"}`);
         addText(info, "p", "", `🏠 Address: ${mess.address || "Not provided"}`);
-        addText(info, "p", "", `👤 Owner: ${mess.ownerName || "Mess Owner"}`);
-
         card.appendChild(info);
+
+        if (mess.ownerId) {
+            const ownerLink = document.createElement("a");
+            ownerLink.className = "sf-owner-profile-card";
+            ownerLink.href = `view-profile.html?uid=${encodeURIComponent(mess.ownerId)}`;
+            const ownerAvatar = document.createElement("span");
+            ownerAvatar.className = "sf-owner-avatar";
+            ownerAvatar.textContent = (mess.ownerName || "M").trim().charAt(0).toUpperCase();
+            const ownerCopy = document.createElement("span");
+            ownerCopy.className = "sf-owner-copy";
+            const ownerTitle = document.createElement("strong");
+            ownerTitle.textContent = mess.ownerName || "Mess Owner";
+            const ownerSub = document.createElement("small");
+            ownerSub.textContent = "Mess owner · View profile";
+            ownerCopy.append(ownerTitle, ownerSub);
+            const ownerArrow = document.createElement("span");
+            ownerArrow.className = "sf-owner-arrow";
+            ownerArrow.textContent = "View →";
+            ownerLink.append(ownerAvatar, ownerCopy, ownerArrow);
+            card.appendChild(ownerLink);
+        }
 
         addText(
             card,

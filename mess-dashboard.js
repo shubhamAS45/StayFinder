@@ -1,6 +1,8 @@
 "use strict";
 
 import { auth, db } from "./firebase.js";
+import { uploadStayFinderImages } from "./cloudinary-upload.js";
+import { logActivity } from "./activity-log.js";
 
 import {
   onAuthStateChanged,
@@ -80,9 +82,13 @@ onAuthStateChanged(auth, async (user) => {
 
     const profile = userSnap.data();
 
-    if (profile.accountType !== "mess") {
-      alert("This dashboard is only for Mess Owners.");
-      window.location.href = "student-dash.html";
+    if (!["owner", "mess"].includes(profile.accountType)) {
+      const roleDashboard = {
+        student: "student-dash.html",
+        owner: "owner-dashboard.html",
+        room: "owner-dashboard.html"
+      };
+      window.location.replace(roleDashboard[profile.accountType] || "login.html");
       return;
     }
 
@@ -110,7 +116,11 @@ onAuthStateChanged(auth, async (user) => {
 messListingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (!currentUser || !currentProfile) return;
+  if (!currentUser || !currentProfile) {
+    listingMessage.textContent = "Your owner profile is still loading. Refresh the page and try again.";
+    listingMessage.style.color = "red";
+    return;
+  }
 
   const submitButton = document.getElementById("addMessBtn");
 
@@ -152,11 +162,20 @@ messListingForm.addEventListener("submit", async (event) => {
     return;
   }
 
+  const messPhotos = Array.from(document.getElementById("messPhotos").files || []);
+  if (messPhotos.length < 3 || messPhotos.some(file => !file.type.startsWith("image/"))) {
+    listingMessage.textContent = "Upload at least 3 valid tiffin/food photos before publishing.";
+    listingMessage.style.color = "red"; return;
+  }
+
   try {
     submitButton.disabled = true;
+    submitButton.textContent = "Uploading photos...";
+    const photoUrls = await uploadStayFinderImages(messPhotos, "mess");
+    messData.photos = photoUrls;
     submitButton.textContent = "Publishing...";
-
-    await addDoc(collection(db, "messListings"), messData);
+    const createdListing = await addDoc(collection(db, "messListings"), messData);
+    await logActivity("create_listing", "messListings", createdListing.id, messData.messName || "Mess listing");
 
     listingMessage.textContent = "Mess listing added successfully!";
     listingMessage.style.color = "green";
@@ -168,8 +187,7 @@ messListingForm.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Add listing error:", error);
 
-    listingMessage.textContent =
-      "Unable to add listing. Please try again.";
+    listingMessage.textContent = `Unable to add mess listing (${error?.code || "unknown-error"}): ${error?.message || "Please check Firebase permissions."}`;
 
     listingMessage.style.color = "red";
 
@@ -232,6 +250,51 @@ async function loadMessListings() {
       const status = document.createElement("p");
       status.textContent = `Status: ${listing.status || "Active"}`;
 
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "Edit Listing";
+      editButton.style.marginRight = "8px";
+      editButton.addEventListener("click", async () => {
+        const fields = [
+          ["messName", "Mess name", listing.messName],
+          ["messType", "Food category (veg / non-veg / both)", listing.messType],
+          ["city", "City", listing.city],
+          ["area", "Area", listing.area],
+          ["monthlyPrice", "Monthly price (₹)", listing.monthlyPrice],
+          ["mealPlan", "Meal plan", listing.mealPlan],
+          ["contact", "Contact number", listing.contact],
+          ["address", "Full address", listing.address],
+          ["description", "Description", listing.description]
+        ];
+        const updated = {};
+        for (const [key, label, current] of fields) {
+          const value = prompt(`Update ${label}:`, String(current ?? ""));
+          if (value === null) return;
+          updated[key] = key === "monthlyPrice" ? Number(value) : value.trim();
+        }
+        if (!updated.messName || !updated.city || !updated.area ||
+            !updated.contact || !updated.address ||
+            !Number.isFinite(updated.monthlyPrice) || updated.monthlyPrice <= 0) {
+          alert("Please enter valid required details.");
+          return;
+        }
+        if (!/^[6-9][0-9]{9}$/.test(updated.contact)) {
+          alert("Enter a valid 10-digit Indian mobile number.");
+          return;
+        }
+        try {
+          await updateDoc(doc(db, "messListings", listing.id), updated);
+          await loadMessListings();
+          listingMessage.textContent = "Mess listing updated successfully!";
+          listingMessage.style.color = "green";
+        } catch (error) {
+          console.error("Edit listing error:", error);
+          alert(error.code === "permission-denied"
+            ? "Permission denied. Check Firestore rules."
+            : "Unable to update listing.");
+        }
+      });
+
       const deleteButton = document.createElement("button");
       deleteButton.type = "button";
       deleteButton.textContent = "Delete Listing";
@@ -254,7 +317,7 @@ async function loadMessListings() {
         }
       });
 
-      card.append(title, details, location, status, deleteButton);
+      card.append(title, details, location, status, editButton, deleteButton);
       messListings.appendChild(card);
     });
 
@@ -472,10 +535,12 @@ profileBtn.addEventListener("click", () => {
 
 logoutBtn.addEventListener("click", async () => {
   try {
+    logoutBtn.disabled = true;
     await signOut(auth);
-    window.location.href = "login.html";
+    window.location.replace("index.html");
 
   } catch (error) {
+    logoutBtn.disabled = false;
     console.error("Logout error:", error);
     alert("Logout failed. Please try again.");
   }

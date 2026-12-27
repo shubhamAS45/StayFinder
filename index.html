@@ -1,51 +1,617 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="StayFinder helps students discover rooms, mess facilities and useful nearby services.">
-  <meta name="theme-color" content="#1769e0"><title>StayFinder | Everything Students Need</title>
+  <meta name="theme-color" content="#1769e0">
+
+  <title>StayFinder | Everything Students Need</title>
+
   <link rel="icon" type="image/png" href="./images/stayfinder-logo.png.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./stayfinder-refresh.css">
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./stayfinder-refresh.css">
+
   <script src="./script.js" defer></script>
+
+  <style>
+    /* PROFILE NAVBAR */
+
+    .sf-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .sf-profile-wrapper {
+      position: relative;
+    }
+
+    .sf-profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 1px solid #e5eaf3;
+      border-radius: 12px;
+      background: white;
+      color: #172033;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sf-profile-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1769e0;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .sf-profile-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 245px;
+      background: white;
+      border: 1px solid #edf0f5;
+      border-radius: 15px;
+      box-shadow: 0 12px 35px #14213d20;
+      padding: 12px;
+      z-index: 9999;
+    }
+
+    .sf-profile-menu[hidden] {
+      display: none;
+    }
+
+    .sf-profile-info {
+      padding: 12px;
+      border-bottom: 1px solid #edf0f5;
+      margin-bottom: 8px;
+    }
+
+    .sf-profile-info strong {
+      display: block;
+      font-size: 15px;
+      color: #172033;
+    }
+
+    .sf-profile-info small {
+      display: block;
+      margin-top: 5px;
+      color: #7b8495;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .sf-profile-menu a,
+    .sf-logout-btn {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 9px;
+      background: white;
+      color: #30394a;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sf-profile-menu a:hover {
+      background: #f3f6fc;
+    }
+
+    .sf-logout-btn {
+      color: #e04455;
+    }
+
+    .sf-logout-btn:hover {
+      background: #fff0f1;
+    }
+
+    .sf-auth-loading {
+      font-size: 13px;
+      color: #777;
+    }
+
+
+    .sf-role-strip { display:none; max-width:1240px; margin:18px auto 0; padding:0 20px; }
+    .sf-role-strip-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:17px 20px; border:1px solid #dce8fb; border-radius:14px; background:linear-gradient(110deg,#eff6ff,#f7faff); }
+    .sf-role-strip strong { color:#173b70; font-size:14px; }
+    .sf-role-strip p { margin:3px 0 0; color:#65758e; font-size:12px; }
+    .sf-role-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .sf-role-actions a { display:inline-flex; align-items:center; padding:9px 13px; border-radius:9px; background:#1769e0; color:#fff; text-decoration:none; font-size:12px; font-weight:800; }
+    .sf-role-actions a.secondary { background:#fff; color:#24548f; border:1px solid #cbdcf5; }
+    body.sf-owner-mode .sf-role-strip { display:block; }
+    .sf-profile-btn { max-width:210px; }
+    #profileName { max-width:115px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+    @media(max-width: 600px) {
+      .sf-head-actions {
+        gap: 9px;
+      }
+
+      .sf-profile-btn {
+        padding: 7px 9px;
+        font-size: 12px;
+      }
+
+      .sf-profile-avatar {
+        width: 28px;
+        height: 28px;
+      }
+
+      .sf-profile-menu {
+        width: 220px;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="./stayfinder-theme.css">
 </head>
+
 <body class="sf-home">
+
 <header class="sf-header">
+
   <div class="sf-topbar">
-    <a class="sf-brand" href="./index.html" aria-label="StayFinder home">Stay<span>Finder</span></a>
-    <form class="sf-search" id="globalSearch"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search rooms, mess, shops and services" aria-label="Search StayFinder"><button type="submit">Search</button></form>
-    <div class="sf-head-actions"><a class="sf-wishlist" href="#wishlist" aria-label="Wishlist">♡ <span>Wishlist</span><b id="wishlistCount">0</b></a><a class="sf-login" href="./login.html">Login</a><a class="sf-signup" href="./create-account.html">Sign up</a></div>
+
+    <a class="sf-brand" href="./index.html" aria-label="StayFinder home">
+      Stay<span>Finder</span>
+    </a>
+
+    <form class="sf-search" id="globalSearch">
+      <span aria-hidden="true">⌕</span>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search rooms, mess, shops and services"
+        aria-label="Search StayFinder"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="sf-head-actions" id="authNavigation">
+
+      <span class="sf-auth-loading">Loading...</span>
+
+    </div>
+
   </div>
-  <nav class="sf-categories" aria-label="Main navigation">
-    <a href="./find-mess.html"><span>🍱</span> Mess</a><a href="./find-room.html"><span>🏠</span> Rooms</a><a href="./nearby-services.html"><span>🏪</span> Nearby services</a><a href="#nearby"><span>📍</span> Explore nearby</a><a href="./owner-login.html"><span>＋</span> Become a partner</a>
+
+  <nav class="sf-categories" id="studentNavigation" aria-label="Main navigation">
+
+    <a href="./find-mess.html"><span>🍱</span> Mess</a>
+
+    <a href="./find-room.html"><span>🏠</span> Rooms</a>
+
+    <a href="./nearby-services.html"><span>🏪</span> Nearby services</a>
+
+    <a href="#nearby"><span>📍</span> Explore nearby</a>
+
+    <a href="./owner-login.html"><span>＋</span> Become a partner</a>
+
   </nav>
+
 </header>
+
+<section class="sf-role-strip" id="roleStrip" aria-label="Account shortcuts">
+  <div class="sf-role-strip-inner">
+    <div><strong id="roleWelcome">Welcome to StayFinder</strong><p id="roleDescription">Your account shortcuts are ready.</p></div>
+    <div class="sf-role-actions" id="roleActions"></div>
+  </div>
+</section>
+
 <main>
+
   <section class="sf-hero">
-    <div class="sf-hero-copy"><span class="sf-kicker">MADE FOR STUDENT LIFE</span><h1>Your student life,<br><em>made easier.</em></h1><p>Find a room, discover your daily mess, and explore useful services around your college — all in one place.</p>
-      <div class="sf-hero-buttons"><a class="sf-primary" href="./find-room.html">Explore rooms <span>→</span></a><a class="sf-outline" href="./find-mess.html">Find a mess</a></div>
-      <div class="sf-trust"><span>✓ Student-focused</span><span>✓ Easy discovery</span><span>✓ One platform</span></div>
+
+    <div class="sf-hero-copy">
+
+      <span class="sf-kicker">MADE FOR STUDENT LIFE</span>
+
+      <h1>Your student life,<br><em>made easier.</em></h1>
+
+      <p>
+        Find a room, discover your daily mess, and explore useful services
+        around your college — all in one place.
+      </p>
+
+      <div class="sf-hero-buttons">
+
+        <a class="sf-primary" href="./find-room.html">
+          Explore rooms <span>→</span>
+        </a>
+
+        <a class="sf-outline" href="./find-mess.html">
+          Find a mess
+        </a>
+
+      </div>
+
+      <div class="sf-trust">
+
+        <span>✓ Student-focused</span>
+        <span>✓ Easy discovery</span>
+        <span>✓ One platform</span>
+
+      </div>
+
     </div>
-    <div class="sf-hero-art" aria-label="Student accommodation illustration"><div class="sf-art-orbit"></div><div class="sf-art-card sf-art-room"><span>🏠</span><b>Find your space</b><small>Rooms & hostels</small></div><div class="sf-art-card sf-art-food"><span>🍲</span><b>Eat well, every day</b><small>Nearby mess options</small></div><div class="sf-art-pin">📍</div><div class="sf-art-student">🎓</div></div>
+
+    <div class="sf-hero-art" aria-label="Student accommodation illustration">
+
+      <div class="sf-art-orbit"></div>
+
+      <div class="sf-art-card sf-art-room">
+        <span>🏠</span>
+        <b>Find your space</b>
+        <small>Rooms & hostels</small>
+      </div>
+
+      <div class="sf-art-card sf-art-food">
+        <span>🍲</span>
+        <b>Eat well, every day</b>
+        <small>Nearby mess options</small>
+      </div>
+
+      <div class="sf-art-pin">📍</div>
+
+      <div class="sf-art-student">🎓</div>
+
+    </div>
+
   </section>
+
   <section class="sf-quick" aria-label="Explore categories">
-    <a href="./find-mess.html" class="sf-quick-card"><span class="sf-quick-icon blue">🍱</span><span><b>Find a Mess</b><small>Daily meals near you</small></span><i>↗</i></a>
-    <a href="./find-room.html" class="sf-quick-card"><span class="sf-quick-icon purple">🏠</span><span><b>Find a Room</b><small>Rooms and hostels</small></span><i>↗</i></a>
-    <a href="./nearby-services.html" class="sf-quick-card"><span class="sf-quick-icon orange">🏪</span><span><b>Nearby Services</b><small>Shops and student help</small></span><i>↗</i></a>
+
+    <a href="./find-mess.html" class="sf-quick-card">
+
+      <span class="sf-quick-icon blue">🍱</span>
+
+      <span>
+        <b>Find a Mess</b>
+        <small>Daily meals near you</small>
+      </span>
+
+      <i>↗</i>
+
+    </a>
+
+    <a href="./find-room.html" class="sf-quick-card">
+
+      <span class="sf-quick-icon purple">🏠</span>
+
+      <span>
+        <b>Find a Room</b>
+        <small>Rooms and hostels</small>
+      </span>
+
+      <i>↗</i>
+
+    </a>
+
+    <a href="./nearby-services.html" class="sf-quick-card">
+
+      <span class="sf-quick-icon orange">🏪</span>
+
+      <span>
+        <b>Nearby Services</b>
+        <small>Shops and student help</small>
+      </span>
+
+      <i>↗</i>
+
+    </a>
+
   </section>
+
   <section class="sf-section" id="nearby">
-    <div class="sf-section-head"><div><span class="sf-kicker">DISCOVER AROUND YOU</span><h2>More than just a place to stay</h2><p>Useful services that make student life simpler.</p></div><a href="./nearby-services.html" class="sf-text-link">Explore services →</a></div>
-    <div class="sf-service-grid">
-      <a href="./nearby-services.html#multi-service" class="sf-service"><span>🧾</span><b>Multi-service centres</b><small>Scholarship forms, online applications, print and scan.</small></a>
-      <a href="./nearby-services.html#general-stores" class="sf-service"><span>🛒</span><b>General stores</b><small>Daily essentials and student needs.</small></a>
-      <a href="./nearby-services.html#stationery" class="sf-service"><span>📚</span><b>Stationery & Xerox</b><small>Notes, copies, printing and supplies.</small></a>
-      <a href="./nearby-services.html#map" class="sf-service"><span>🗺️</span><b>Explore on map</b><small>Open nearby places in a map view.</small></a>
+
+    <div class="sf-section-head">
+
+      <div>
+
+        <span class="sf-kicker">DISCOVER AROUND YOU</span>
+
+        <h2>More than just a place to stay</h2>
+
+        <p>Useful services that make student life simpler.</p>
+
+      </div>
+
+      <a href="./nearby-services.html" class="sf-text-link">
+        Explore services →
+      </a>
+
     </div>
+
+    <div class="sf-service-grid">
+
+      <a href="./nearby-services.html#multi-service" class="sf-service">
+        <span>🧾</span>
+        <b>Multi-service centres</b>
+        <small>Scholarship forms, online applications, print and scan.</small>
+      </a>
+
+      <a href="./nearby-services.html#general-stores" class="sf-service">
+        <span>🛒</span>
+        <b>General stores</b>
+        <small>Daily essentials and student needs.</small>
+      </a>
+
+      <a href="./nearby-services.html#stationery" class="sf-service">
+        <span>📚</span>
+        <b>Stationery & Xerox</b>
+        <small>Notes, copies, printing and supplies.</small>
+      </a>
+
+      <a href="./nearby-services.html#map" class="sf-service">
+        <span>🗺️</span>
+        <b>Explore on map</b>
+        <small>Open nearby places in a map view.</small>
+      </a>
+
+    </div>
+
   </section>
-  <section class="sf-partner"><div><span class="sf-kicker">GROW WITH STAYFINDER</span><h2>Have a room, mess or local shop?</h2><p>Connect with students looking for services around their college.</p></div><a href="./owner-login.html" class="sf-partner-btn">Become a partner <span>→</span></a></section>
-  <section class="sf-section sf-how"><div class="sf-section-head"><div><span class="sf-kicker">SIMPLE TO GET STARTED</span><h2>How StayFinder works</h2></div></div><div class="sf-steps"><div><b>01</b><h3>Explore</h3><p>Choose rooms, mess or nearby services.</p></div><div><b>02</b><h3>Compare</h3><p>Review available information and options.</p></div><div><b>03</b><h3>Connect</h3><p>Sign in and contact the listing owner.</p></div></div></section>
+
+  <section class="sf-partner sf-partner-a3">
+    <div class="sf-partner-copy">
+      <span class="sf-kicker">✦ GROW WITH STAYFINDER</span>
+      <h2>Turn your space into a student discovery.</h2>
+      <p>Have a room, mess or local shop? Bring your service to students searching around their college.</p>
+      <div class="sf-partner-tags"><span>🏠 Room Owners</span><span>🍱 Mess Owners</span><span>🛍️ Local Shops</span></div>
+    </div>
+    <div class="sf-partner-action"><div class="sf-partner-mark">SF<span>+</span></div><b>Grow your reach with StayFinder</b><small>Create an account and manage your listing in one place.</small><a href="./owner-login.html" class="sf-partner-btn">Become a Partner <span>→</span></a></div>
+  </section>
+
+  <section class="sf-section sf-how">
+
+    <div class="sf-section-head">
+
+      <div>
+
+        <span class="sf-kicker">SIMPLE TO GET STARTED</span>
+
+        <h2>How StayFinder works</h2>
+
+      </div>
+
+    </div>
+
+    <div class="sf-steps">
+
+      <div>
+        <b>01</b>
+        <h3>Explore</h3>
+        <p>Choose rooms, mess or nearby services.</p>
+      </div>
+
+      <div>
+        <b>02</b>
+        <h3>Compare</h3>
+        <p>Review available information and options.</p>
+      </div>
+
+      <div>
+        <b>03</b>
+        <h3>Connect</h3>
+        <p>Sign in and contact the listing owner.</p>
+      </div>
+
+    </div>
+
+  </section>
+
 </main>
-<footer class="sf-footer"><a class="sf-brand" href="./index.html">Stay<span>Finder</span></a><p>Helping students find the essentials, closer to campus.</p><div><a href="./find-room.html">Rooms</a><a href="./find-mess.html">Mess</a><a href="./nearby-services.html">Nearby services</a><a href="./owner-login.html">Become a partner</a></div><small>© <span id="currentYear"></span> StayFinder. All rights reserved.</small></footer>
-<div class="sf-chat" id="sfChat"><button id="chatToggle" aria-expanded="false" aria-controls="chatPanel">✦ <span>Need help?</span></button><div id="chatPanel" class="sf-chat-panel" hidden><b>StayFinder Help</b><p>What are you looking for?</p><a href="./find-room.html">Find a room</a><a href="./find-mess.html">Find a mess</a><a href="./nearby-services.html">Nearby services</a><small>This is a quick navigation helper, not a live AI chatbot.</small></div></div>
-</body></html>
+
+<footer class="sf-footer">
+
+  <a class="sf-brand" href="./index.html">
+    Stay<span>Finder</span>
+  </a>
+
+  <p>Helping students find the essentials, closer to campus.</p>
+
+  <div>
+
+    <a href="./find-room.html">Rooms</a>
+    <a href="./find-mess.html">Mess</a>
+    <a href="./nearby-services.html">Nearby services</a>
+    <a href="./owner-login.html">Become a partner</a>
+
+  </div>
+
+  <small>
+    © <span id="currentYear"></span> StayFinder. All rights reserved.
+  </small>
+
+</footer>
+
+<div class="sf-chat" id="sfChat">
+
+  <button id="chatToggle" aria-expanded="false" aria-controls="chatPanel">
+    ✦ <span>Need help?</span>
+  </button>
+
+  <div id="chatPanel" class="sf-chat-panel" hidden>
+
+    <b>StayFinder Help</b>
+
+    <p>What are you looking for?</p>
+
+    <a href="./find-room.html">Find a room</a>
+    <a href="./find-mess.html">Find a mess</a>
+    <a href="./nearby-services.html">Nearby services</a>
+
+    <small>This is a quick navigation helper, not a live AI chatbot.</small>
+
+  </div>
+
+</div>
+
+
+<!-- FIREBASE AUTHENTICATION -->
+
+<!-- FIREBASE AUTHENTICATION -->
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const ADMIN_EMAIL = "shubhampathade45@gmail.com";
+const authNavigation = document.getElementById("authNavigation");
+const studentNavigation = document.getElementById("studentNavigation");
+const roleStrip = document.getElementById("roleStrip");
+const roleWelcome = document.getElementById("roleWelcome");
+const roleDescription = document.getElementById("roleDescription");
+const roleActions = document.getElementById("roleActions");
+
+const dashboards = {
+  student: "./student-dash.html",
+  owner: "./owner-dashboard.html",
+  mess: "./owner-dashboard.html",
+  room: "./owner-dashboard.html"
+};
+
+function showLoggedOutNavigation() {
+  document.body.classList.remove("sf-owner-mode");
+  roleStrip.style.display = "none";
+  studentNavigation.hidden = false;
+  authNavigation.innerHTML = `
+    <a class="sf-wishlist" href="./login.html">♡ <span>Wishlist</span></a>
+    <a class="sf-login" href="./login.html">Login</a>
+    <a class="sf-signup" href="./create-account.html">Sign up</a>`;
+}
+
+function setupProfileMenu(user, name, role, dashboard, isAdmin = false) {
+  const initial = name.trim().charAt(0).toUpperCase() || "U";
+  authNavigation.innerHTML = `
+    ${!isAdmin && role === "student" ? `<a class="sf-wishlist" href="./wishlist.html">♡ <span>Wishlist</span></a>` : ""}
+    ${!isAdmin && role !== "student" ? `<a class="sf-login" href="./owner-inbox.html">Messages</a>` : ""}
+    <div class="sf-profile-wrapper">
+      <button type="button" class="sf-profile-btn" id="profileButton" aria-expanded="false" aria-controls="profileMenu">
+        <span class="sf-profile-avatar">${initial}</span><span id="profileName"></span><span>⌄</span>
+      </button>
+      <div class="sf-profile-menu" id="profileMenu" hidden>
+        <div class="sf-profile-info"><strong id="menuProfileName"></strong><small id="menuProfileEmail"></small><small id="menuAccountType"></small></div>
+        <a href="${dashboard}">${isAdmin ? "Admin Dashboard" : "My Dashboard"}</a>
+        ${!isAdmin ? `<a href="./view-profile.html">View Profile</a><a href="./profile-edit.html">Edit Profile</a>` : ""}
+        ${!isAdmin && role === "student" ? `<a href="./wishlist.html">❤️ My Wishlist</a>` : ""}
+        ${!isAdmin && role !== "student" ? `<a href="./owner-inbox.html">💬 Messages</a>` : ""}
+        <button type="button" class="sf-logout-btn" id="logoutButton">↪ Logout</button>
+      </div>
+    </div>`;
+
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("menuProfileName").textContent = name;
+  document.getElementById("menuProfileEmail").textContent = user.email || "";
+  document.getElementById("menuAccountType").textContent = isAdmin ? "Administrator" : role.charAt(0).toUpperCase() + role.slice(1);
+
+  const profileButton = document.getElementById("profileButton");
+  const profileMenu = document.getElementById("profileMenu");
+  profileButton.addEventListener("click", () => {
+    const open = profileMenu.hidden;
+    profileMenu.hidden = !open;
+    profileButton.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".sf-profile-wrapper")) {
+      profileMenu.hidden = true;
+      profileButton.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    if (!confirm("Are you sure you want to logout?")) return;
+    try { await signOut(auth); window.location.replace("./index.html"); }
+    catch (error) { console.error("Logout Error:", error); alert("Unable to logout. Please try again."); }
+  });
+}
+
+function showAdminHome(user) {
+  document.body.classList.remove("sf-owner-mode");
+  studentNavigation.hidden = false;
+  roleStrip.style.display = "block";
+  roleWelcome.textContent = "Welcome, StayFinder Admin.";
+  roleDescription.textContent = "Manage users, listings, enquiries and platform activity from your dashboard.";
+  roleActions.innerHTML = `<a href="./admin-dashboard.html">Open Admin Dashboard →</a>`;
+  const name = "StayFinder Admin";
+  setupProfileMenu(user, name, "admin", "./admin-dashboard.html", true);
+}
+
+function showAccountHome(user, profile) {
+  const role = String(profile.accountType || "").toLowerCase();
+  const dashboard = dashboards[role];
+  if (!dashboard) { showLoggedOutNavigation(); return; }
+
+  const name = profile.fullName || user.displayName || user.email?.split("@")[0] || "User";
+  document.body.classList.remove("sf-owner-mode");
+  studentNavigation.hidden = false;
+  roleStrip.style.display = "block";
+
+  if (role === "student") {
+    roleWelcome.textContent = `Welcome back, ${name}!`;
+    roleDescription.textContent = "Explore rooms, mess options and nearby student services.";
+    roleActions.innerHTML = `<a href="./student-dash.html">Student Dashboard →</a><a class="secondary" href="./wishlist.html">My Wishlist</a>`;
+  } else {
+    roleWelcome.textContent = `Welcome back, ${name}!`;
+    roleDescription.textContent = "Your StayFinder homepage is ready. Manage your listings and messages whenever you need.";
+    roleActions.innerHTML = `<a href="${dashboard}">Owner Dashboard →</a><a class="secondary" href="./mess-dashboard.html#my-listings">My Mess</a><a class="secondary" href="./room-dashboard.html#my-listings">My Rooms</a><a class="secondary" href="./owner-inbox.html">Messages</a>`;
+  }
+  setupProfileMenu(user, name, role, dashboard, false);
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { showLoggedOutNavigation(); return; }
+  try {
+    if (!user.emailVerified) {
+      showLoggedOutNavigation();
+      return;
+    }
+    if ((user.email || "").toLowerCase() === ADMIN_EMAIL) {
+      showAdminHome(user);
+      return;
+    }
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (!snap.exists()) {
+      console.error("StayFinder profile document was not found.");
+      showLoggedOutNavigation();
+      return;
+    }
+    const profile = snap.data();
+    if (profile.accountStatus === "Suspended") {
+      await signOut(auth);
+      showLoggedOutNavigation();
+      alert("This account is temporarily suspended. Please contact StayFinder support.");
+      return;
+    }
+    showAccountHome(user, profile);
+  } catch (error) {
+    console.error("Profile Loading Error:", error);
+    authNavigation.textContent = "Unable to load profile";
+  }
+});
+
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

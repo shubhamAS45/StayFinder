@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile | StayFinder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8f6fc,#f1eaff);color:#29213a;font-family:'DM Sans',sans-serif;min-height:100vh;padding:24px}.wrap{max-width:680px;margin:28px auto;background:#fff;border:1px solid #eee8f5;border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 18px 55px #28144610}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{color:#7138b8;text-decoration:none;font-size:22px;font-weight:800}h1{margin:22px 0 8px;color:#7138b8}.sub{color:#81798d;line-height:1.6;margin:0 0 22px}.field{margin:16px 0}.field label{display:block;font-weight:700;font-size:13px;margin:0 0 7px}.field input{width:100%;padding:13px 14px;border:1px solid #e5dced;border-radius:11px;font:inherit;outline:none}.field input:focus{border-color:#8b55c8;box-shadow:0 0 0 3px #8b55c81a}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;padding:12px 18px;border:0;border-radius:11px;background:#7138b8;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;font:inherit}.btn.secondary{background:#f3ecfb;color:#7138b8}.btn:disabled{opacity:.6;cursor:wait}#message{min-height:20px;font-size:13px;margin-top:14px}@media(max-width:520px){body{padding:12px}.wrap{margin:10px auto}}
+</style><link rel="stylesheet" href="./stayfinder-theme.css">
+</head>
+<body><main class="wrap">
+<div class="top"><a class="brand" href="index.html">StayFinder.</a><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn secondary" href="view-profile.html">View Profile</a><a class="btn secondary" href="index.html">← Home</a></div></div>
+<h1>Edit your profile</h1><p class="sub">Update your student or owner details. Your public profile shows only basic details such as name, account type and city. Your mobile number remains private.</p>
+<form id="profileForm">
+<div class="field"><label for="fullName">Full Name</label><input id="fullName" maxlength="80" autocomplete="name" required></div>
+<div class="field"><label for="mobile">Mobile Number (private)</label><input id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+<div class="field"><label for="city">City</label><input id="city" maxlength="60" autocomplete="address-level2"></div>
+<div class="field" id="collegeField"><label for="college">College (Student)</label><input id="college" maxlength="120"></div>
+<div class="field" id="businessField"><label for="businessName">Business / Mess Name (Owner)</label><input id="businessName" maxlength="120"></div>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="actions"><button class="btn" id="saveBtn" type="submit">Save Changes</button><a class="btn secondary" href="index.html">Back Home</a></div>
+</form></main>
+<script type="module">
+import { auth, db } from './firebase.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { doc, getDoc, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+const form=document.getElementById('profileForm');
+const msg=document.getElementById('message');
+const btn=document.getElementById('saveBtn');
+const fields=['fullName','mobile','city','college','businessName'];
+let currentUser=null, currentData=null;
+function message(text,ok=false){msg.textContent=text;msg.style.color=ok?'#16834a':'#c33';}
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace('login.html');return;}
+ if(!user.emailVerified){location.replace('login.html');return;}
+ currentUser=user;
+ try{
+  const snap=await getDoc(doc(db,'users',user.uid));
+  if(!snap.exists()) throw new Error('Profile not found.');
+  currentData=snap.data();
+  fields.forEach(k=>document.getElementById(k).value=currentData[k]||'');
+  const student=currentData.accountType==='student';
+  document.getElementById('collegeField').hidden=!student;
+  document.getElementById('businessField').hidden=student;
+ }catch(e){console.error(e);message('Unable to load profile: '+e.message);}
+});
+form.addEventListener('submit',async e=>{
+ e.preventDefault(); if(!currentUser||!currentData)return;
+ const mobile=document.getElementById('mobile').value.trim();
+ if(mobile&&!/^[6-9][0-9]{9}$/.test(mobile)){message('Enter a valid 10-digit mobile number.');return;}
+ const updated={fullName:document.getElementById('fullName').value.trim(),mobile,city:document.getElementById('city').value.trim(),college:currentData.accountType==='student'?document.getElementById('college').value.trim():'',businessName:currentData.accountType==='student'?'':document.getElementById('businessName').value.trim(),updatedAt:new Date().toISOString()};
+ if(!updated.fullName){message('Full name is required.');return;}
+ btn.disabled=true;btn.textContent='Saving...';
+ try{
+  await updateDoc(doc(db,'users',currentUser.uid),updated);
+  await setDoc(doc(db,'publicProfiles',currentUser.uid),{fullName:updated.fullName,accountType:currentData.accountType,city:updated.city,college:updated.college,businessName:updated.businessName,updatedAt:updated.updatedAt},{merge:true});
+  currentData={...currentData,...updated};message('Profile updated successfully!',true);
+ }catch(err){console.error(err);message('Unable to save profile. Please check Firestore Rules and try again.');}
+ finally{btn.disabled=false;btn.textContent='Save Changes';}
+});
+</script></body></html>

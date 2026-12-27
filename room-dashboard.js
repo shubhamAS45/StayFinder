@@ -1,6 +1,8 @@
 "use strict";
 
 import { auth, db } from "./firebase.js";
+import { uploadStayFinderImages } from "./cloudinary-upload.js";
+import { logActivity } from "./activity-log.js";
 
 import {
     onAuthStateChanged,
@@ -116,6 +118,59 @@ async function loadRoomListings() {
             status.textContent =
                 `Status: ${escapeText(room.status)}`;
 
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.textContent = "Edit Listing";
+            editBtn.style.marginRight = "8px";
+            editBtn.addEventListener("click", async () => {
+                const fields = [
+                    ["roomName", "Property name", room.roomName],
+                    ["roomType", "Room type", room.roomType],
+                    ["city", "City", room.city],
+                    ["area", "Area", room.area],
+                    ["monthlyRent", "Monthly rent (₹)", room.monthlyRent],
+                    ["capacity", "Total capacity", room.capacity],
+                    ["accommodationFor", "Accommodation for (any / male / female)", room.accommodationFor],
+                    ["facilities", "Facilities", room.facilities],
+                    ["contact", "Contact number", room.contact],
+                    ["address", "Full address", room.address],
+                    ["description", "Description", room.description]
+                ];
+                const updated = {};
+                for (const [key, label, current] of fields) {
+                    const value = prompt(`Update ${label}:`, String(current ?? ""));
+                    if (value === null) return;
+                    updated[key] = ["monthlyRent", "capacity"].includes(key)
+                        ? (value.trim() === "" ? null : Number(value))
+                        : value.trim();
+                }
+                if (!updated.roomName || !updated.city || !updated.area ||
+                    !updated.contact || !updated.address ||
+                    !Number.isFinite(updated.monthlyRent) || updated.monthlyRent <= 0 ||
+                    (updated.capacity !== null && (!Number.isFinite(updated.capacity) || updated.capacity < 1))) {
+                    alert("Please enter valid required details.");
+                    return;
+                }
+                if (!/^[6-9][0-9]{9}$/.test(updated.contact)) {
+                    alert("Enter a valid 10-digit Indian mobile number.");
+                    return;
+                }
+                if (updated.capacity === null) delete updated.capacity;
+                try {
+                    await updateDoc(doc(db, "roomListings", listingDoc.id), updated);
+                    showMessage("Room listing updated successfully!");
+                    await loadRoomListings();
+                } catch (error) {
+                    console.error("Edit room error:", error);
+                    showMessage(
+                        error.code === "permission-denied"
+                            ? "Permission denied. Check Firestore rules."
+                            : "Unable to update room listing.",
+                        "error"
+                    );
+                }
+            });
+
             const deleteBtn = document.createElement("button");
             deleteBtn.textContent = "Delete Listing";
 
@@ -147,6 +202,7 @@ async function loadRoomListings() {
                 capacity,
                 facilities,
                 status,
+                editBtn,
                 deleteBtn
             );
 
@@ -380,7 +436,7 @@ onAuthStateChanged(auth, async (user) => {
 
         currentProfile = profileSnap.data();
 
-        if (currentProfile.accountType !== "room") {
+        if (!["owner", "room"].includes(currentProfile.accountType)) {
             await signOut(auth);
             window.location.href = "login.html";
             return;
@@ -428,9 +484,8 @@ roomListingForm.addEventListener("submit", async (event) => {
         document.getElementById("monthlyRent").value
     );
 
-    const capacity = Number(
-        document.getElementById("roomCapacity").value
-    );
+    const capacityInput = document.getElementById("roomCapacity").value.trim();
+    const capacity = capacityInput === "" ? null : Number(capacityInput);
 
     const accommodationFor =
         document.getElementById("roomGender").value;
@@ -449,14 +504,14 @@ roomListingForm.addEventListener("submit", async (event) => {
 
     if (
         !roomName || !roomType || !city || !area ||
-        !monthlyRent || !capacity || !accommodationFor ||
+        !monthlyRent || !accommodationFor ||
         !contact || !address
     ) {
         showMessage("Please fill all required fields.", "error");
         return;
     }
 
-    if (monthlyRent <= 0 || capacity <= 0) {
+    if (monthlyRent <= 0 || (capacity !== null && (!Number.isFinite(capacity) || capacity <= 0))) {
         showMessage(
             "Enter valid rent and room capacity.",
             "error"
@@ -472,10 +527,23 @@ roomListingForm.addEventListener("submit", async (event) => {
         return;
     }
 
+    const roomPhotos = Array.from(document.getElementById("roomPhotos").files || []);
+    const bathroomPhoto = document.getElementById("bathroomPhoto").files?.[0];
+    if (roomPhotos.length < 3 || !bathroomPhoto) {
+        showMessage("Upload at least 3 room photos and 1 bathroom photo before publishing.", "error");
+        return;
+    }
+    const allPhotos = [...roomPhotos, bathroomPhoto];
+    if (allPhotos.some(file => !file.type.startsWith("image/"))) {
+        showMessage("Only image files are allowed.", "error"); return;
+    }
     const addButton = document.getElementById("addRoomBtn");
-    addButton.disabled = true;
+    addButton.disabled = true; addButton.textContent = "Uploading photos…";
 
     try {
+        const uploadedRoomUrls = await uploadStayFinderImages(roomPhotos, "rooms");
+        const bathroomUrls = await uploadStayFinderImages([bathroomPhoto], "bathrooms");
+        const bathroomPhotoUrl = bathroomUrls[0];
         const roomData = {
             ownerId: currentUser.uid,
             ownerName: currentProfile.fullName || "Room Owner",
@@ -484,37 +552,40 @@ roomListingForm.addEventListener("submit", async (event) => {
             city,
             area,
             monthlyRent,
-            capacity,
+            ...(capacity === null ? {} : { capacity }),
             accommodationFor,
             facilities,
             contact,
             address,
             description,
+            roomPhotos: uploadedRoomUrls,
+            bathroomPhoto: bathroomPhotoUrl,
             status: "Active",
             createdAt: new Date().toISOString()
         };
 
-        await addDoc(
+        const createdRoom = await addDoc(
             collection(db, "roomListings"),
             roomData
         );
+        await logActivity("create_listing", "roomListings", createdRoom.id, roomName || "Room listing");
 
         roomListingForm.reset();
 
         showMessage("Room listing added successfully!");
-
+        addButton.textContent = "Add Room Listing";
         await loadRoomListings();
 
     } catch (error) {
         console.error("Adding room error:", error);
 
-        showMessage(
-            "Unable to add listing. Please try again.",
-            "error"
-        );
+        const code = error?.code || "unknown-error";
+        const detail = error?.message || "No additional error details.";
+        showMessage(`Unable to add room listing (${code}): ${detail}`, "error");
 
     } finally {
         addButton.disabled = false;
+        addButton.textContent = "Add Room Listing";
     }
 });
 
@@ -538,10 +609,12 @@ profileBtn.addEventListener("click", () => {
 
 logoutBtn.addEventListener("click", async () => {
     try {
+        logoutBtn.disabled = true;
         await signOut(auth);
-        window.location.href = "login.html";
+        window.location.replace("index.html");
 
     } catch (error) {
+        logoutBtn.disabled = false;
         console.error(error);
         alert("Logout failed. Please try again.");
     }

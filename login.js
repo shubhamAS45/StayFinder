@@ -1,6 +1,7 @@
 "use strict";
 
 import { auth, db } from "./firebase.js";
+import { logActivity } from "./activity-log.js";
 
 import {
     signInWithEmailAndPassword,
@@ -14,12 +15,13 @@ import {
 
 import {
     doc,
-    getDoc
+    getDoc,
+    setDoc
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-/* =====================================
-   STAYFINDER - LOGIN SYSTEM
-===================================== */
+/* STAYFINDER LOGIN SYSTEM */
+
+const ADMIN_EMAIL = "shubhampathade45@gmail.com";
 
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("loginEmail");
@@ -27,63 +29,57 @@ const passwordInput = document.getElementById("loginPassword");
 const rememberMe = document.getElementById("rememberMe");
 const togglePassword = document.getElementById("togglePassword");
 const loginButton = document.getElementById("loginButton");
+const adminLoginButton = document.getElementById("adminLoginButton");
 const loginMessage = document.getElementById("loginMessage");
 
-/* MESSAGE FUNCTION */
+let adminLoginMode = false;
 
 function showMessage(message, type = "info") {
     loginMessage.textContent = message;
-
-    loginMessage.style.color =
-        type === "error" ? "#d44d65" :
-        type === "success" ? "#16834a" :
-        "#7652c8";
+    loginMessage.style.color = type === "error" ? "#d44d65" :
+        type === "success" ? "#16834a" : "#7652c8";
 }
-
-/* SHOW / HIDE PASSWORD */
 
 togglePassword.addEventListener("click", () => {
     const isPassword = passwordInput.type === "password";
-
     passwordInput.type = isPassword ? "text" : "password";
     togglePassword.textContent = isPassword ? "Hide" : "Show";
 });
 
-/* ERROR MESSAGES */
+adminLoginButton.addEventListener("click", () => {
+    adminLoginMode = !adminLoginMode;
+
+    if (adminLoginMode) {
+        adminLoginButton.textContent = "Admin Login Mode Active ✓";
+        adminLoginButton.style.background = "#f1ebff";
+        showMessage("Admin access selected. Sign in using the authorized Admin email.");
+        emailInput.focus();
+    } else {
+        adminLoginButton.textContent = "Login as Admin ↗";
+        adminLoginButton.style.background = "#fff";
+        showMessage("Standard account login selected.");
+    }
+});
 
 function getLoginError(error) {
     switch (error.code) {
-        case "auth/invalid-email":
-            return "Please enter a valid email address.";
-
+        case "auth/invalid-email": return "Please enter a valid email address.";
         case "auth/invalid-credential":
         case "auth/user-not-found":
-        case "auth/wrong-password":
-            return "Incorrect email or password.";
-
-        case "auth/user-disabled":
-            return "This account has been disabled.";
-
-        case "auth/too-many-requests":
-            return "Too many login attempts. Try again later.";
-
-        case "auth/network-request-failed":
-            return "Network error. Check your internet connection.";
-
-        default:
-            return "Login failed. Please try again.";
+        case "auth/wrong-password": return "Incorrect email or password.";
+        case "auth/user-disabled": return "This account has been disabled.";
+        case "auth/too-many-requests": return "Too many login attempts. Try again later.";
+        case "auth/network-request-failed": return "Network error. Check your internet connection.";
+        default: return "Login failed. Please try again.";
     }
 }
 
-/* DASHBOARD REDIRECTION */
-
 const dashboards = {
     student: "student-dash.html",
-    mess: "mess-dashboard.html",
-    room: "room-dashboard.html"
+    owner: "owner-dashboard.html",
+    mess: "owner-dashboard.html",
+    room: "owner-dashboard.html"
 };
-
-/* LOGIN FORM */
 
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -96,25 +92,25 @@ loginForm.addEventListener("submit", async (event) => {
     const email = emailInput.value.trim().toLowerCase();
     const password = passwordInput.value;
 
-    loginButton.disabled = true;
-    loginButton.textContent = "Signing In...";
+    if (adminLoginMode && email !== ADMIN_EMAIL) {
+        showMessage("This email is not authorized for Admin access.", "error");
+        return;
+    }
 
-    showMessage("Checking your account...");
+    if (!adminLoginMode && email === ADMIN_EMAIL) {
+        showMessage("Please use the Login as Admin option for this account.", "error");
+        return;
+    }
+
+    loginButton.disabled = true;
+    adminLoginButton.disabled = true;
+    loginButton.textContent = "Signing In...";
+    showMessage(adminLoginMode ? "Verifying Admin account..." : "Checking your account...");
 
     try {
-        await setPersistence(
-            auth,
-            rememberMe.checked
-                ? browserLocalPersistence
-                : browserSessionPersistence
-        );
+        await setPersistence(auth, rememberMe.checked ? browserLocalPersistence : browserSessionPersistence);
 
-        const userCredential = await signInWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
-
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
 
         await reload(user);
@@ -122,71 +118,67 @@ loginForm.addEventListener("submit", async (event) => {
 
         if (!user.emailVerified) {
             await signOut(auth);
-
-            showMessage(
-                "Please verify your email first.",
-                "error"
-            );
-
+            showMessage("Please verify your email first.", "error");
             return;
         }
 
-        const userRef = doc(db, "users", user.uid);
-        const userSnapshot = await getDoc(userRef);
+        if (adminLoginMode) {
+            if (user.email.toLowerCase() !== ADMIN_EMAIL) {
+                await signOut(auth);
+                showMessage("Admin access denied.", "error");
+                return;
+            }
+
+            showMessage("Admin login successful! Redirecting...", "success");
+            window.location.replace("index.html");
+            return;
+        }
+
+        const userSnapshot = await getDoc(doc(db, "users", user.uid));
 
         if (!userSnapshot.exists()) {
             await signOut(auth);
-
-            showMessage(
-                "Your account profile was not found.",
-                "error"
-            );
-
+            showMessage("Your account profile was not found.", "error");
             return;
         }
 
-        const profile = userSnapshot.data();
-        const accountType = profile.accountType;
-
-        if (!Object.prototype.hasOwnProperty.call(
-            dashboards,
-            accountType
-        )) {
+        const profileData = userSnapshot.data();
+        if (profileData.accountStatus === "Suspended") {
             await signOut(auth);
-
-            showMessage(
-                "Your account type is invalid.",
-                "error"
-            );
-
+            showMessage("This account is temporarily suspended. Please contact StayFinder support.", "error");
             return;
         }
 
-        showMessage(
-            "Login successful! Redirecting...",
-            "success"
-        );
+        const accountType = profileData.accountType;
+        if (!Object.prototype.hasOwnProperty.call(dashboards, accountType)) {
+            await signOut(auth);
+            showMessage("Your account type is invalid.", "error");
+            return;
+        }
 
-        console.log("StayFinder Login Successful");
-        console.log("Account Type:", accountType);
-        console.log("User ID:", user.uid);
+        // Sync a limited public profile only after Firebase confirms the email is verified.
+        await setDoc(doc(db, "publicProfiles", user.uid), {
+            fullName: profileData.fullName || user.displayName || "StayFinder Member",
+            accountType,
+            city: profileData.city || "",
+            college: profileData.college || "",
+            businessName: profileData.businessName || "",
+            createdAt: profileData.createdAt || new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        }, { merge: true });
 
-        window.location.replace(dashboards[accountType]);
+        await logActivity("login", "users", user.uid, `Signed in as ${accountType}`);
+        showMessage("Login successful! Redirecting...", "success");
+        window.location.replace("index.html");
 
     } catch (error) {
         console.error("Login Error:", error);
-
-        showMessage(
-            getLoginError(error),
-            "error"
-        );
-
+        showMessage(getLoginError(error), "error");
     } finally {
         loginButton.disabled = false;
+        adminLoginButton.disabled = false;
         loginButton.textContent = "Login to StayFinder →";
     }
 });
-
-/* INITIALIZATION */
 
 console.log("StayFinder Login System Loaded!");
