@@ -1,0 +1,18 @@
+StayFinder A2 - change status
+
+Applied in this archive:
+- Preserved profile-edit.html and view-profile.html.
+- Made View Profile's top navigation point directly to Home.
+- Added an explicit Home link on Edit Profile.
+- Added Admin message selection, Select All, selected-count and batch delete controls in the conversation message modal.
+- Kept the existing Admin-only message deletion Firestore rule (allow update, delete: if isAdmin()).
+- Replaced the fake Owner Login alert with a handoff to the shared Firebase login page and added a clear partner registration link to create-account.html.
+
+Important verification limits:
+- Firebase-backed flows cannot be fully tested without signing into the user's live Firebase project.
+- Room Owner auto-logout has not been conclusively reproduced or fixed in this build; it needs a live test with the affected account.
+- Student/Owner profile view and edit still require live checks against actual Firestore user/publicProfiles documents and deployed rules.
+- Admin single-delete UI already existed; this build retains it and adds bulk delete.
+- Become a Partner links into the existing shared account registration flow; owner account creation and subsequent dashboard routing must be tested live.
+
+Before deployment: publish firestore.rules and test with one Student, one Owner and the Admin account.

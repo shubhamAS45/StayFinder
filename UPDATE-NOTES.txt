@@ -1,0 +1,23 @@
+StayFinder update (December 2026)
+
+Included in this package:
+- Unified Owner registration option; existing mess/room account types are routed to the unified Owner Dashboard for backward compatibility.
+- New Owner Dashboard with Add Mess, Add Room, Add Shop entry cards. Add Mess and Add Room open the existing category dashboards. The Add Shop card currently links to Nearby Services; a full shop publishing form and shop collection workflow are not included yet.
+- Shared Edit Profile page for Student and Owner accounts.
+- Homepage owner navigation points to the unified Owner Dashboard.
+- Existing Mess and Room listing pages remain in place to preserve their existing listing workflows.
+
+Important setup/testing notes:
+- Update Firestore Security Rules to permit accountType == "owner" to create/read/update/delete only their own messListings and roomListings. The current project ZIP does not contain Firestore Rules, so this archive cannot safely change deployed rules.
+- Existing legacy mess/room profiles are accepted by the Owner Dashboard, but registration creates new "owner" profiles.
+- Test Firebase login, profile update, add/edit/delete listings and chat on the deployed site.
+- The enquiry functionality has not been removed from the underlying dashboards/data workflows in this package.
+
+PROFILE UPGRADE (2026-12-23)
+- Added view-profile.html for Student and Owner public profile viewing.
+- Rebuilt profile-edit.html with separate Student and Owner fields and fixed the old parentElement visibility bug that could hide the entire page.
+- Added View Profile and Edit Profile links to homepage profile menu and dashboards.
+- Added clickable owner profile cards to Mess and Room listing cards.
+- Added publicProfiles Firestore collection sync after verified login and profile edits. Mobile numbers are not published.
+- Updated firestore.rules to allow verified users to read limited public profile documents while only the profile owner or Admin can create/update them.
+- Existing accounts will get their public profile on their next successful verified login; they can then edit details from Edit Profile.

@@ -1,0 +1,19 @@
+StayFinder A4 - Change Notes
+
+Applied in this package:
+- Renamed the project root folder to room-mess-finder A4.
+- Owner dashboard now presents Add Your Mess, Add Your Room and Add Your Local Shop instead of student search options.
+- Owner dashboard logout now handles errors and signs out through Firebase Auth.
+- Room listing form requires at least 3 room images and 1 bathroom image; images are uploaded to Firebase Storage before the Firestore listing is created.
+- Mess listing form requires at least 3 tiffin/food images; images are uploaded to Firebase Storage before the Firestore listing is created.
+- Added local shop submission page with a minimum of 2 shop photos.
+- Added student-only shop discovery page and student dashboard entry point.
+- Updated Firestore rules for student/Admin shop reads and owner-managed shop records; Admin can edit/delete shop records.
+- Added storage.rules for room, mess and shop image uploads (deploy this file in Firebase Storage Rules).
+- Admin dashboard shop listing table includes relevant fields and existing Admin edit/delete controls.
+
+Deployment / testing notes:
+- Firebase Storage rules must be published from storage.rules in Firebase Console before photo uploads will work.
+- Firebase Firestore rules must be published from firestore.rules.
+- Browser/Firebase live testing requires the project owner's Firebase account and cannot be completed from this offline ZIP build.
+- Existing Firebase configuration has been preserved.

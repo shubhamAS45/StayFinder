@@ -1,0 +1,13 @@
+StayFinder A3 — visual upgrade
+
+Included:
+- Rebuilt View Profile as a personalised member card with initials avatar, account-type label, student/partner details and privacy note. Email and mobile are not shown on public profile cards.
+- Rebuilt Become a Partner landing page with room, mess and shop paths leading into the existing create-account flow. Existing member login links to login.html.
+- Upgraded the homepage Become a Partner banner.
+- Added a shared StayFinder blue theme stylesheet to all HTML pages to reduce mismatched page palettes.
+- Preserved existing Firebase modules, dashboards, listings, chat, admin pages, profile-edit.html and other project files.
+
+Testing notes:
+- Static HTML/CSS and archive integrity should be checked after packaging.
+- Firebase sign-in, Firestore profile reads/writes, owner registration, email verification and dashboard routing require testing with the live Firebase project.
+- The shared theme is a visual normalization layer; page-specific inline styles may still need small refinements after browser review.
